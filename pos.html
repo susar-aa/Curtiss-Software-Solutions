@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POS Systems in Sri Lanka — Curtiss Software Solutions</title>
+  <meta name="description" content="Fast, offline-ready retail and wholesale POS systems in Sri Lanka with barcode scanning, 80mm thermal receipt printing, and e-commerce stock sync.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://trycurtiss.com/pos.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="POS Systems — Curtiss Software Solutions">
+  <meta property="og:description" content="Fast billing, zero stock guesswork. Built for Sri Lankan retail shops, bookshops, and supermarkets.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-wordmark">Curtiss.</a>
+      <nav aria-label="Primary" class="desktop-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="pos.html" class="nav-link active" aria-current="page">POS Systems</a>
+        <a href="erp.html" class="nav-link">ERP Solutions</a>
+        <a href="websites.html" class="nav-link">Websites</a>
+        <a href="custom-software.html" class="nav-link">Mobile &amp; Custom</a>
+        <a href="curtisstax.html" class="nav-link">
+          <span>CurtissTax</span>
+          <span class="badge-live"><span class="dot-live"></span>Live</span>
+        </a>
+      </nav>
+      <a href="https://wa.me/94707082300?text=Hi%20Curtiss%2C%20I%27d%20like%20a%20demo%20of%20your%20POS%20System."
+         target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm header-cta">WhatsApp Us ↗</a>
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg id="menuIconOpen" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="square" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg id="menuIconClose" width="20" height="20" style="display:none;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="square" d="M6 6l12 12M6 18L18 6"/></svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="mobile-drawer">
+      <div class="mobile-drawer-links">
+        <a href="index.html" class="mobile-drawer-link">Home</a>
+        <a href="pos.html" class="mobile-drawer-link active">POS Systems</a>
+        <a href="erp.html" class="mobile-drawer-link">ERP Solutions</a>
+        <a href="websites.html" class="mobile-drawer-link">Websites &amp; E-Commerce</a>
+        <a href="custom-software.html" class="mobile-drawer-link">Mobile Apps &amp; Custom</a>
+        <a href="curtisstax.html" class="mobile-drawer-link"><span>CurtissTax</span><span class="badge-live"><span class="dot-live"></span>Live</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main style="flex:1;">
+    <section class="hero-pad">
+      <div class="container">
+        <a href="index.html" class="breadcrumb">← Back to Home</a>
+        <div class="grid-12" style="align-items:start;">
+          <div class="col-span-7">
+            <p class="eyebrow">Curtiss POS Systems</p>
+            <h1 class="display-tight hero-title">
+              Fast billing.<br>Zero stock<br>guesswork.
+            </h1>
+            <p class="hero-sub">
+              Designed for busy Sri Lankan retail shops, baby stores, bookshops, pharmacies, supermarkets, and wholesalers. Ring up bills offline or online, track every SKU in real time, and monitor daily profit.
+            </p>
+            <div class="hero-actions">
+              <a href="https://wa.me/94707082300?text=Hi%20Curtiss%2C%20I%27d%20like%20a%20demo%20of%20your%20POS%20System."
+                 target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Request POS Demo on WhatsApp ↗</a>
+              <a href="websites.html" class="btn btn-outline btn-lg">Sync POS with E-Commerce →</a>
+            </div>
+          </div>
+
+          <!-- Interactive Mini POS Simulator -->
+          <div class="col-span-5" style="border:2px solid #000;background:#fff;padding:1.5rem;">
+            <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:0.75rem;margin-bottom:1rem;">
+              <div>
+                <div class="eyebrow" style="margin-bottom:0.15rem;">Interactive Preview</div>
+                <div style="font-size:1rem;font-weight:800;">Tap items to test billing</div>
+              </div>
+              <button type="button" id="posClearBtn" style="background:none;border:0;font-size:0.75rem;font-weight:700;text-decoration:underline;cursor:pointer;">Clear</button>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.625rem;margin-bottom:1.25rem;">
+              <button type="button" data-pos-item="Exercise Book A4" data-pos-price="450" class="pos-item-btn">
+                <div style="font-size:0.75rem;font-weight:700;">Exercise Book A4</div>
+                <div class="mono-num" style="font-size:0.75rem;color:var(--subtle);margin-top:0.15rem;">LKR 450</div>
+              </button>
+              <button type="button" data-pos-item="Kids T-Shirt" data-pos-price="1850" class="pos-item-btn">
+                <div style="font-size:0.75rem;font-weight:700;">Kids T-Shirt</div>
+                <div class="mono-num" style="font-size:0.75rem;color:var(--subtle);margin-top:0.15rem;">LKR 1,850</div>
+              </button>
+              <button type="button" data-pos-item="School Bag" data-pos-price="3900" class="pos-item-btn">
+                <div style="font-size:0.75rem;font-weight:700;">School Bag</div>
+                <div class="mono-num" style="font-size:0.75rem;color:var(--subtle);margin-top:0.15rem;">LKR 3,900</div>
+              </button>
+              <button type="button" data-pos-item="Pen Pack (12)" data-pos-price="620" class="pos-item-btn">
+                <div style="font-size:0.75rem;font-weight:700;">Pen Pack (12)</div>
+                <div class="mono-num" style="font-size:0.75rem;color:var(--subtle);margin-top:0.15rem;">LKR 620</div>
+              </button>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.625rem;margin-bottom:1rem;">
+              <div>
+                <label for="posDiscount" class="form-label" style="margin-bottom:0.25rem;">Discount (%)</label>
+                <input id="posDiscount" type="number" min="0" max="50" value="0" class="form-control mono-num" style="padding:0.4rem 0.6rem;">
+              </div>
+              <div>
+                <label for="posPayment" class="form-label" style="margin-bottom:0.25rem;">Payment</label>
+                <select id="posPayment" class="form-control" style="padding:0.4rem 0.6rem;">
+                  <option value="Cash">Cash</option>
+                  <option value="Card">Card</option>
+                  <option value="Bank / QR">Bank / QR</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mono-num" style="background:var(--surface);border:1px solid var(--line);padding:1rem;font-size:0.75rem;">
+              <div id="posCartList" style="min-height:76px;max-height:150px;overflow-y:auto;">
+                <div style="color:var(--subtle);font-style:italic;">No items scanned yet. Tap an item above.</div>
+              </div>
+              <div style="margin-top:1rem;padding-top:0.75rem;border-top:2px solid #000;display:flex;align-items:center;justify-content:space-between;font-size:1rem;font-weight:900;">
+                <span>TOTAL</span>
+                <span id="posTotal">LKR 0.00</span>
+              </div>
+            </div>
+
+            <button type="button" id="posPrintBtn" class="btn btn-primary" style="width:100%;margin-top:1rem;">
+              Preview 80mm Receipt
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <h2 class="heading-tight section-title" style="margin-bottom:2.5rem;">Built for speed at the counter.</h2>
+        <div class="grid-3">
+          <div class="card"><h3 style="font-size:1.125rem;font-weight:800;margin:0;">Barcode &amp; Thermal Printing</h3><p style="margin-top:0.5rem;font-size:0.875rem;color:var(--muted);">Works with standard USB/Bluetooth barcode scanners, 58mm/80mm receipt printers, and cash drawers.</p></div>
+          <div class="card"><h3 style="font-size:1.125rem;font-weight:800;margin:0;">Offline-First Resilience</h3><p style="margin-top:0.5rem;font-size:0.875rem;color:var(--muted);">Keep billing without interruption during internet drops; transactions sync automatically when back online.</p></div>
+          <div class="card"><h3 style="font-size:1.125rem;font-weight:800;margin:0;">Cash, Card &amp; Credit Bills</h3><p style="margin-top:0.5rem;font-size:0.875rem;color:var(--muted);">Split payments, handle returns and exchanges cleanly, and track customer credit balances.</p></div>
+          <div class="card"><h3 style="font-size:1.125rem;font-weight:800;margin:0;">Multi-Branch Sync</h3><p style="margin-top:0.5rem;font-size:0.875rem;color:var(--muted);">Manage stock transfers and view live sales across multiple outlets from one owner dashboard.</p></div>
+          <div class="card"><h3 style="font-size:1.125rem;font-weight:800;margin:0;">Daily Profit &amp; Shift Reports</h3><p style="margin-top:0.5rem;font-size:0.875rem;color:var(--muted);">Track cash drawer closings, cashier performance, fast-moving items, and exact net margins.</p></div>
+          <div class="card"><h3 style="font-size:1.125rem;font-weight:800;margin:0;">E-Commerce Integration</h3><p style="margin-top:0.5rem;font-size:0.875rem;color:var(--muted);">Connect your physical shop POS directly to your online store so stock never oversells.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" style="border-bottom:0;">
+      <div class="container">
+        <p class="eyebrow">Live POS Clients</p>
+        <h2 class="heading-tight section-title" style="margin-bottom:2.5rem;">Trusted on real Sri Lankan counters.</h2>
+        <div class="grid-3">
+          <div class="card card-featured">
+            <div>
+              <span class="card-tag card-tag-dark" style="background:#000;color:#fff;">Retail &amp; Kids</span>
+              <h3 style="font-size:1.35rem;font-weight:800;margin:1rem 0 0.5rem;">Kandy Kids POS System</h3>
+              <p style="font-size:0.875rem;color:var(--muted);">High-volume retail POS tightly integrated with the Kandy Kids e-commerce website for unified inventory and billing.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div>
+              <span class="card-tag">Retail POS</span>
+              <h3 style="font-size:1.35rem;font-weight:800;margin:1rem 0 0.5rem;">DMA POS System</h3>
+              <p style="font-size:0.875rem;color:var(--muted);">Streamlined point-of-sale billing, stock management, and daily sales reporting tailored for daily operations.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div>
+              <span class="card-tag">Stationery</span>
+              <h3 style="font-size:1.35rem;font-weight:800;margin:1rem 0 0.5rem;">Falcon POS System</h3>
+              <p style="font-size:0.875rem;color:var(--muted);">Fast counter checkout for thousands of stationery SKUs, connected cleanly to Falcon Stationery's ERP backend.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-black" style="margin-top:3.5rem;padding:2.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
+          <div>
+            <h3 class="heading-tight" style="font-size:1.75rem;">Ready to upgrade your shop counter?</h3>
+            <p style="color:#a3a3a3;margin:0.5rem 0 0;font-size:0.9375rem;">Message us on WhatsApp for pricing, hardware guidance, and a live walkthrough.</p>
+          </div>
+          <a href="https://wa.me/94707082300?text=Hi%20Curtiss%2C%20I%20want%20pricing%20for%20a%20POS%20System."
+             target="_blank" rel="noopener noreferrer" class="btn btn-white btn-lg">WhatsApp 070 708 2300 ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Receipt Modal -->
+  <div id="receiptModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Thermal Receipt Preview">
+    <div class="modal-box mono-num">
+      <div id="receiptBody"></div>
+      <button type="button" id="closeReceiptBtn" class="btn btn-primary" style="width:100%;margin-top:1.25rem;">Close Preview</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-wordmark">Curtiss.</div>
+          <p style="font-size:0.875rem;color:var(--subtle);margin-top:0.5rem;">Software built for your business.</p>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:0.75rem;">Solutions</div>
+          <ul class="footer-list">
+            <li><a href="pos.html">POS Systems</a></li>
+            <li><a href="erp.html">ERP Solutions</a></li>
+            <li><a href="websites.html">Websites &amp; E-Commerce</a></li>
+            <li><a href="custom-software.html">Mobile Apps &amp; Custom</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:0.75rem;">Products</div>
+          <ul class="footer-list">
+            <li><a href="curtisstax.html" style="font-weight:700;color:#000;">CurtissTax Overview</a></li>
+            <li><a href="https://taxinvoice.trycurtiss.com" target="_blank" rel="noopener noreferrer">taxinvoice.trycurtiss.com ↗</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:0.75rem;">Contact</div>
+          <div style="display:flex;flex-direction:column;gap:0.5rem;font-size:0.875rem;font-weight:700;">
+            <a href="https://wa.me/94707082300" target="_blank" rel="noopener noreferrer" class="underline-link mono-num">070 708 2300</a>
+            <a href="mailto:hello@trycurtiss.com" class="underline-link">hello@trycurtiss.com</a>
+          </div>
+        </div>
+      </div>
+      <div style="padding-top:1.5rem;font-size:0.75rem;color:var(--subtle);">© 2026 Curtiss Software Solutions.</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
