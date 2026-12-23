@@ -936,6 +936,42 @@ textarea {
   opacity: 1;
 }
 
+/* Technology Icon Marquee (Rounded Tiles, Color on Hover) */
+.tech-track {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  width: max-content;
+}
+
+.tech-tile {
+  width: 74px;
+  height: 74px;
+  border-radius: 16px;
+  background: #f4f3ef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  filter: grayscale(100%);
+  opacity: 0.88;
+  transition: filter 0.25s ease, opacity 0.25s ease, transform 0.22s ease, background-color 0.25s ease;
+}
+
+.tech-tile:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: translateY(-2px) scale(1.06);
+  background: var(--tile-bg, #f4f3ef);
+}
+
+.tech-tile img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
 .project-card-link {
   text-decoration: none;
   cursor: pointer;

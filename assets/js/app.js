@@ -187,6 +187,68 @@
     posProjectsGrid.innerHTML = posProjects.map(buildProjectCardHtml).join('');
   }
 
+  // ---- Shared Draggable Infinite Marquee Helper ----
+  function initInfiniteMarquee(marqueeEl, trackEl, speedPx) {
+    if (!marqueeEl || !trackEl) return;
+    let isPaused = false;
+    let isDragging = false;
+    let startX = 0;
+    let scrollStart = 0;
+    let didDrag = false;
+    let floatScroll = 0;
+
+    marqueeEl.addEventListener('mouseenter', () => { isPaused = true; });
+    marqueeEl.addEventListener('mouseleave', () => {
+      isPaused = false;
+      isDragging = false;
+      marqueeEl.classList.remove('is-dragging');
+    });
+
+    marqueeEl.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      didDrag = false;
+      startX = e.clientX;
+      scrollStart = marqueeEl.scrollLeft;
+      marqueeEl.classList.add('is-dragging');
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 4) didDrag = true;
+      marqueeEl.scrollLeft = scrollStart - dx;
+      floatScroll = marqueeEl.scrollLeft;
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      marqueeEl.classList.remove('is-dragging');
+    });
+
+    trackEl.addEventListener('click', (e) => {
+      if (didDrag) {
+        e.preventDefault();
+        didDrag = false;
+      }
+    });
+
+    function tick() {
+      const half = trackEl.scrollWidth / 2;
+      if (!isPaused && !isDragging && half > 0) {
+        floatScroll += speedPx;
+        if (floatScroll >= half) {
+          floatScroll -= half;
+        }
+        marqueeEl.scrollLeft = floatScroll;
+      } else {
+        floatScroll = marqueeEl.scrollLeft;
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
   // ---- Partners Marquee (index.html) & Partners Page (partners.html) ----
   const partnersMarquee = document.getElementById('partnersMarquee');
   const partnersGrid = document.getElementById('partnersGrid');
@@ -198,64 +260,39 @@
         ? `<a href="project.html?slug=${encodeURIComponent(partner.projectSlug)}" class="partner-logo-card" title="${escapeHtml(partner.name)}" draggable="false">${inner}</a>`
         : `<a href="partners.html" class="partner-logo-card" title="${escapeHtml(partner.name)}" draggable="false">${inner}</a>`;
     }).join('');
+    initInfiniteMarquee(partnersMarquee, partnersGrid, 0.65);
+  }
 
-    let isPaused = false;
-    let isDragging = false;
-    let startX = 0;
-    let scrollStart = 0;
-    let didDrag = false;
-    let floatScroll = 0;
-
-    partnersMarquee.addEventListener('mouseenter', () => { isPaused = true; });
-    partnersMarquee.addEventListener('mouseleave', () => {
-      isPaused = false;
-      isDragging = false;
-      partnersMarquee.classList.remove('is-dragging');
-    });
-
-    partnersMarquee.addEventListener('pointerdown', (e) => {
-      isDragging = true;
-      didDrag = false;
-      startX = e.clientX;
-      scrollStart = partnersMarquee.scrollLeft;
-      partnersMarquee.classList.add('is-dragging');
-    });
-
-    window.addEventListener('pointermove', (e) => {
-      if (!isDragging) return;
-      const dx = e.clientX - startX;
-      if (Math.abs(dx) > 4) didDrag = true;
-      partnersMarquee.scrollLeft = scrollStart - dx;
-      floatScroll = partnersMarquee.scrollLeft;
-    });
-
-    window.addEventListener('pointerup', () => {
-      if (!isDragging) return;
-      isDragging = false;
-      partnersMarquee.classList.remove('is-dragging');
-    });
-
-    partnersGrid.addEventListener('click', (e) => {
-      if (didDrag) {
-        e.preventDefault();
-        didDrag = false;
-      }
-    });
-
-    function tickPartnersMarquee() {
-      const half = partnersGrid.scrollWidth / 2;
-      if (!isPaused && !isDragging && half > 0) {
-        floatScroll += 0.65;
-        if (floatScroll >= half) {
-          floatScroll -= half;
-        }
-        partnersMarquee.scrollLeft = floatScroll;
-      } else {
-        floatScroll = partnersMarquee.scrollLeft;
-      }
-      requestAnimationFrame(tickPartnersMarquee);
-    }
-    requestAnimationFrame(tickPartnersMarquee);
+  // ---- Technology Stack Marquee (index.html) ----
+  const techMarquee = document.getElementById('techMarquee');
+  const techTrack = document.getElementById('techTrack');
+  if (techMarquee && techTrack) {
+    const TECH_STACK = [
+      { name: 'Java', icon: 'java/java-original.svg', bg: '#f4f3ef' },
+      { name: 'Android', icon: 'android/android-original.svg', bg: '#eefaf2' },
+      { name: 'PHP', icon: 'php/php-original.svg', bg: '#f0f0f8' },
+      { name: 'Laravel', icon: 'laravel/laravel-original.svg', bg: '#fff1f0' },
+      { name: 'MySQL', icon: 'mysql/mysql-original.svg', bg: '#eef5fa' },
+      { name: 'PostgreSQL', icon: 'postgresql/postgresql-original.svg', bg: '#eef3fb' },
+      { name: 'Firebase', icon: 'firebase/firebase-original.svg', bg: '#fff8e6' },
+      { name: 'HTML5', icon: 'html5/html5-original.svg', bg: '#fff0eb' },
+      { name: 'CSS3', icon: 'css3/css3-original.svg', bg: '#ebf5fc' },
+      { name: 'JavaScript', icon: 'javascript/javascript-original.svg', bg: '#fefbe6' },
+      { name: 'TypeScript', icon: 'typescript/typescript-original.svg', bg: '#ebf3fb' },
+      { name: 'Node.js', icon: 'nodejs/nodejs-original.svg', bg: '#eef8ee' },
+      { name: 'React / React Native', icon: 'react/react-original.svg', bg: '#ebf9fe' },
+      { name: 'Electron', icon: 'electron/electron-original.svg', bg: '#edf6f7' },
+      { name: 'Flutter', icon: 'flutter/flutter-original.svg', bg: '#ebf5fc' },
+      { name: 'Bootstrap', icon: 'bootstrap/bootstrap-original.svg', bg: '#f3ebff' },
+      { name: 'Tailwind CSS', icon: 'tailwindcss/tailwindcss-original.svg', bg: '#ebfafc' }
+    ];
+    const doubledTech = [...TECH_STACK, ...TECH_STACK];
+    techTrack.innerHTML = doubledTech.map(t => `
+      <div class="tech-tile" title="${escapeHtml(t.name)}" style="--tile-bg:${t.bg};">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${t.icon}" alt="${escapeHtml(t.name)}" draggable="false" loading="lazy">
+      </div>
+    `).join('');
+    initInfiniteMarquee(techMarquee, techTrack, 0.55);
   }
 
   const partnersPageGrid = document.getElementById('partnersPageGrid');
