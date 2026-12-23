@@ -776,6 +776,46 @@ textarea {
   padding: 1.5rem;
 }
 
+.modal-box-lg {
+  max-width: 44rem;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Mini UI Preview Frame inside Portfolio Cards */
+.preview-frame {
+  margin-top: 1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 0.75rem;
+  font-size: 0.7rem;
+  color: #262626;
+}
+
+.card-dark .preview-frame {
+  border-color: #262626;
+  background: #121212;
+  color: #e5e5e5;
+}
+
+.preview-dots {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+  align-items: center;
+}
+
+.preview-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #a3a3a3;
+}
+
+.card-dark .preview-dot {
+  background: #525252;
+}
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--line);

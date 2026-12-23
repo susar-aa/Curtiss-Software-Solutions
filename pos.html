@@ -65,14 +65,15 @@
               Designed for busy Sri Lankan retail shops, baby stores, bookshops, pharmacies, supermarkets, and wholesalers. Ring up bills offline or online, track every SKU in real time, and monitor daily profit.
             </p>
             <div class="hero-actions">
+              <a href="../CurtissPOS%20Demo/POS/pos.php" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Launch Live POS Demo ↗</a>
+              <a href="#live-pos-embed" class="btn btn-outline btn-lg">Try POS Inline ↓</a>
               <a href="https://wa.me/94707082300?text=Hi%20Curtiss%2C%20I%27d%20like%20a%20demo%20of%20your%20POS%20System."
-                 target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Request POS Demo on WhatsApp ↗</a>
-              <a href="websites.html" class="btn btn-outline btn-lg">Sync POS with E-Commerce →</a>
+                 target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">Request Custom Quote</a>
             </div>
           </div>
 
           <!-- Interactive Mini POS Simulator -->
-          <div class="col-span-5" style="border:2px solid #000;background:#fff;padding:1.5rem;">
+          <div id="pos-demo" class="col-span-5" style="border:2px solid #000;background:#fff;padding:1.5rem;">
             <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:0.75rem;margin-bottom:1rem;">
               <div>
                 <div class="eyebrow" style="margin-bottom:0.15rem;">Interactive Preview</div>
@@ -129,6 +130,35 @@
               Preview 80mm Receipt
             </button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="live-pos-embed" class="section-pad bg-surface">
+      <div class="container">
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.5rem;">
+          <div>
+            <p class="eyebrow">Live System Experience · No Login Required</p>
+            <h2 class="heading-tight section-title">Experience the real CurtissPOS system.</h2>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+            <button type="button" id="loadRealPosBtn" class="btn btn-primary btn-sm">Load Live POS Terminal</button>
+            <a href="../CurtissPOS%20Demo/POS/pos.php" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open Fullscreen ↗</a>
+          </div>
+        </div>
+        <div id="realPosContainer" style="border:2px solid #000;background:#fff;min-height:420px;display:flex;align-items:center;justify-content:center;position:relative;">
+          <div id="realPosPlaceholder" style="text-align:center;padding:3rem 1.5rem;max-width:32rem;">
+            <div class="badge-live" style="margin-bottom:1rem;"><span class="dot-live"></span>Auto-Login Demo Ready</div>
+            <h3 class="heading-tight" style="font-size:1.5rem;margin-bottom:0.5rem;">Real CurtissPOS Billing Terminal</h3>
+            <p style="font-size:0.875rem;color:var(--muted);margin-bottom:1.5rem;">
+              Click below to load the actual CurtissPOS application directly inside this window (no username or password required), or open it fullscreen in a new tab.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;">
+              <button type="button" id="loadRealPosBtn2" class="btn btn-primary">Launch Embedded POS</button>
+              <a href="../CurtissPOS%20Demo/POS/pos.php" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Open in New Tab ↗</a>
+            </div>
+          </div>
+          <iframe id="realPosFrame" title="CurtissPOS Live Demo" style="display:none;width:100%;height:760px;border:0;"></iframe>
         </div>
       </div>
     </section>

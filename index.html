@@ -133,7 +133,7 @@
             </div>
             <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
               <div>
-                <div class="mono-num" style="font-size:2rem;font-weight:900;letter-spacing:-0.03em;">7+</div>
+                <div class="mono-num" style="font-size:2rem;font-weight:900;letter-spacing:-0.03em;">9+</div>
                 <div style="font-size:0.75rem;color:var(--subtle);margin-top:0.25rem;">Live business deployments</div>
               </div>
               <div>
@@ -283,10 +283,10 @@
           </div>
 
           <div class="filter-bar" id="portfolioFilters">
-            <button type="button" data-filter="all" class="filter-btn active">All (7)</button>
+            <button type="button" data-filter="all" class="filter-btn active">All (9)</button>
             <button type="button" data-filter="pos" class="filter-btn">POS (3)</button>
-            <button type="button" data-filter="erp" class="filter-btn">ERP (2)</button>
-            <button type="button" data-filter="web" class="filter-btn">Web &amp; E-Commerce (2)</button>
+            <button type="button" data-filter="erp" class="filter-btn">ERP &amp; Books (3)</button>
+            <button type="button" data-filter="web" class="filter-btn">Web &amp; SaaS (3)</button>
           </div>
         </div>
 
@@ -531,6 +531,14 @@
     </section>
 
   </main>
+
+  <!-- Project Preview Modal -->
+  <div id="projectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Project Preview">
+    <div class="modal-box modal-box-lg">
+      <div id="projectModalBody"></div>
+      <button type="button" id="closeProjectModalBtn" class="btn btn-outline btn-sm" style="width:100%;margin-top:1.25rem;">Close Preview</button>
+    </div>
+  </div>
 
   <!-- Footer -->
   <footer class="site-footer">

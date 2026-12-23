@@ -46,73 +46,253 @@
   // ---- Portfolio Data & Filter (Home Page) ----
   const PROJECTS = [
     {
+      id: 'curtisstax',
       title: 'CurtissTax',
       category: 'web',
       tag: 'Flagship Web App',
-      metric: 'Live SaaS · Instant PDF',
-      desc: 'Instant browser-based Sri Lankan tax invoice generator with automatic VAT math and print-ready PDF output.',
+      metric: 'Live · taxinvoice.trycurtiss.com',
+      desc: 'Instant browser-based Sri Lankan tax invoice generator with automatic VAT/SSCL math and print-ready PDF output.',
       ctaLabel: 'Open Site ↗',
       url: 'https://taxinvoice.trycurtiss.com',
-      featured: true
+      featured: true,
+      miniPreview: `
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid #262626;padding-bottom:0.35rem;margin-bottom:0.35rem;font-weight:700;">
+          <span>TAX INVOICE #0148</span><span>LKR 171,100</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:#a3a3a3;">
+          <span>VAT (18%)</span><span>LKR 26,100</span>
+        </div>
+      `,
+      highlights: [
+        'Instant browser-based Sri Lankan VAT & SSCL invoice calculation',
+        'Sequential invoice numbering and clean PDF export',
+        'Zero installation — live at taxinvoice.trycurtiss.com'
+      ]
     },
     {
+      id: 'kandy-kids-pos',
       title: 'Kandy Kids POS System',
       category: 'pos',
       tag: 'POS System',
       metric: 'Retail & Apparel · Live Sync',
       desc: 'High-volume retail point-of-sale billing, barcode checkout, and real-time stock tracking synced with online orders.',
-      ctaLabel: 'Explore POS Systems →',
-      url: 'pos.html'
+      ctaLabel: 'Try Live POS Demo →',
+      url: 'pos.html#pos-demo',
+      miniPreview: `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.3rem;margin-bottom:0.35rem;">
+          <div style="background:#fff;border:1px solid #e5e5e5;padding:0.25rem;font-weight:700;">Kids Tee · 1,850</div>
+          <div style="background:#fff;border:1px solid #e5e5e5;padding:0.25rem;font-weight:700;">Baby Set · 2,400</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-weight:800;border-top:1px solid #d4d4d4;padding-top:0.25rem;">
+          <span>80mm Thermal Ready</span><span>SYNCED</span>
+        </div>
+      `,
+      highlights: [
+        'Barcode & size/color variant billing at the counter',
+        'Automatic stock deduction shared with Kandy Kids E-Commerce',
+        'Daily cashier shift closing & profit summaries'
+      ]
     },
     {
+      id: 'kandy-kids-web',
       title: 'Kandy Kids E-Commerce',
       category: 'web',
       tag: 'E-Commerce Website',
       metric: 'Mobile-First · POS Synced',
       desc: 'Full online shopping platform connected directly to retail shop inventory for zero-oversell order fulfillment.',
       ctaLabel: 'Explore Websites →',
-      url: 'websites.html'
+      url: 'websites.html',
+      miniPreview: `
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.25rem;margin-bottom:0.35rem;">
+          <div style="background:#fff;border:1px solid #e5e5e5;padding:0.25rem;text-align:center;">Apparel</div>
+          <div style="background:#fff;border:1px solid #e5e5e5;padding:0.25rem;text-align:center;">Toys</div>
+          <div style="background:#fff;border:1px solid #e5e5e5;padding:0.25rem;text-align:center;">Gear</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-weight:700;">
+          <span>Cart &amp; COD / PayHere</span><span>LIVE STOCK</span>
+        </div>
+      `,
+      highlights: [
+        'Mobile-first storefront with category & age filters',
+        'Real-time inventory sync with Kandy Kids POS',
+        'WhatsApp & online checkout workflows'
+      ]
     },
     {
+      id: 'falcon-erp',
       title: 'Falcon Stationery ERP System',
       category: 'erp',
       tag: 'ERP System',
       metric: 'Wholesale · Multi-Module',
-      desc: 'End-to-end ERP managing purchasing, wholesale inventory, suppliers, credit billing, and profit reports.',
+      desc: 'End-to-end ERP managing purchasing, wholesale inventory, suppliers, credit billing, and business reports.',
       ctaLabel: 'Explore ERP Solutions →',
-      url: 'erp.html'
+      url: 'erp.html',
+      miniPreview: `
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid #d4d4d4;padding-bottom:0.25rem;margin-bottom:0.25rem;font-weight:700;">
+          <span>GRN #402 · Suppliers</span><span>+1,200 SKUs</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:#525252;">
+          <span>Wholesale Credit</span><span>A/R &amp; Stock Sync</span>
+        </div>
+      `,
+      highlights: [
+        'Purchase orders (PO), GRNs, and supplier payable tracking',
+        'Wholesale invoicing, credit limits, and aging statements',
+        'Connected directly to Falcon POS counters'
+      ]
     },
     {
+      id: 'falcon-pos',
+      title: 'Falcon POS System',
+      category: 'pos',
+      tag: 'POS System',
+      metric: 'High-SKU Stationery',
+      desc: 'Fast stationery counter POS built to handle thousands of SKUs alongside the Falcon ERP backend.',
+      ctaLabel: 'Try Live POS Demo →',
+      url: 'pos.html#pos-demo',
+      miniPreview: `
+        <div style="display:flex;justify-content:space-between;background:#fff;border:1px solid #e5e5e5;padding:0.25rem;margin-bottom:0.3rem;font-weight:700;">
+          <span>Scan: 890123456</span><span>A4 Book × 10</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-weight:800;">
+          <span>Retail &amp; Wholesale Price</span><span>LKR 4,500</span>
+        </div>
+      `,
+      highlights: [
+        'Instant barcode lookup across thousands of stationery SKUs',
+        'Retail & wholesale tier pricing at checkout',
+        'Direct stock & sales sync with Falcon Stationery ERP'
+      ]
+    },
+    {
+      id: 'agri-coop',
       title: 'Agri Co OP System',
       category: 'erp',
       tag: 'Co-Op / ERP',
       metric: 'Member & Stock Ledgers',
       desc: 'Centralized platform for agricultural co-operative member accounts, collection, stock, and transparent reporting.',
       ctaLabel: 'Explore ERP Solutions →',
-      url: 'erp.html'
+      url: 'erp.html',
+      miniPreview: `
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid #d4d4d4;padding-bottom:0.25rem;margin-bottom:0.25rem;font-weight:700;">
+          <span>Member #M-1048</span><span>Active Ledger</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:#525252;">
+          <span>Collection &amp; Inputs</span><span>Audit Ready</span>
+        </div>
+      `,
+      highlights: [
+        'Member registration, share ledgers, and transaction history',
+        'Fertilizer/seed distribution & harvest collection tracking',
+        'Committee-ready financial & stock summaries'
+      ]
     },
     {
+      id: 'dma-pos',
       title: 'DMA POS System',
       category: 'pos',
       tag: 'POS System',
       metric: 'Fast Counter Billing',
-      desc: 'Reliable retail billing, barcode scanning, customer credit tracking, and daily shift profit reporting.',
-      ctaLabel: 'Explore POS Systems →',
-      url: 'pos.html'
+      desc: 'Reliable retail & auto parts billing, barcode scanning, customer credit tracking, and daily profit reporting.',
+      ctaLabel: 'Try Live POS Demo →',
+      url: 'pos.html#pos-demo',
+      miniPreview: `
+        <div style="display:flex;justify-content:space-between;background:#fff;border:1px solid #e5e5e5;padding:0.25rem;margin-bottom:0.3rem;font-weight:700;">
+          <span>Bill #DMA-0892</span><span>Cash / Card</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-weight:800;">
+          <span>Low-Stock Alerts</span><span>ON</span>
+        </div>
+      `,
+      highlights: [
+        'Fast counter billing with cash, card, and credit tracking',
+        'Real-time stock alerts and supplier reorder tracking',
+        'Daily net profit & cashier shift reports'
+      ]
     },
     {
-      title: 'Falcon POS System',
-      category: 'pos',
-      tag: 'POS System',
-      metric: 'High-SKU Stationery',
-      desc: 'Fast stationery counter POS built to handle thousands of SKUs alongside the Falcon ERP backend.',
-      ctaLabel: 'Explore POS Systems →',
-      url: 'pos.html'
+      id: 'curtiss-books',
+      title: 'CurtissBooks',
+      category: 'erp',
+      tag: 'Accounting Software',
+      metric: 'Desktop & Local DB · P&L',
+      desc: 'Dedicated business bookkeeping and accounting platform for ledgers, expenses, invoicing, and financial statements.',
+      ctaLabel: 'Explore ERP & Books →',
+      url: 'erp.html',
+      miniPreview: `
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid #d4d4d4;padding-bottom:0.25rem;margin-bottom:0.25rem;font-weight:700;">
+          <span>Profit &amp; Loss</span><span>Trial Balance</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:#525252;">
+          <span>Double-Entry Ledger</span><span>Offline DB</span>
+        </div>
+      `,
+      highlights: [
+        'Double-entry accounting, chart of accounts, and journal entries',
+        'Expense tracking, customer/supplier ledgers, and P&L reports',
+        'Fast desktop performance with local database reliability'
+      ]
+    },
+    {
+      id: 'curtiss-sms',
+      title: 'CurtissSMS',
+      category: 'web',
+      tag: 'Messaging Platform',
+      metric: 'Bulk SMS · OTP & Alerts',
+      desc: 'Business SMS gateway and campaign platform for order alerts, OTP verification, and customer notifications.',
+      ctaLabel: 'Explore Web & SaaS →',
+      url: 'websites.html',
+      miniPreview: `
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid #d4d4d4;padding-bottom:0.25rem;margin-bottom:0.25rem;font-weight:700;">
+          <span>Sender ID: CURTISS</span><span>99.4% Delivered</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:#525252;">
+          <span>POS Receipts &amp; OTP API</span><span>REST Ready</span>
+        </div>
+      `,
+      highlights: [
+        'Transactional SMS alerts for POS invoices & e-commerce orders',
+        'OTP verification API for web and mobile apps',
+        'Targeted bulk promotional campaigns with delivery logs'
+      ]
     }
   ];
 
   const portfolioGrid = document.getElementById('portfolioGrid');
   const portfolioFilters = document.getElementById('portfolioFilters');
+  const projectModal = document.getElementById('projectModal');
+  const projectModalBody = document.getElementById('projectModalBody');
+  const closeProjectModalBtn = document.getElementById('closeProjectModalBtn');
+
+  function openProjectPreview(id) {
+    const p = PROJECTS.find(item => item.id === id);
+    if (!p || !projectModal || !projectModalBody) return;
+    const isExternal = p.url.startsWith('http');
+    const targetAttr = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+    projectModalBody.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+        <span class="card-tag" style="background:#000;color:#fff;border-color:#000;">${escapeHtml(p.tag)}</span>
+        <span class="mono-num" style="font-size:0.75rem;color:#525252;font-weight:700;">${escapeHtml(p.metric)}</span>
+      </div>
+      <h3 class="heading-tight" style="font-size:1.5rem;margin:0 0 0.5rem;">${escapeHtml(p.title)}</h3>
+      <p style="font-size:0.9375rem;color:#525252;margin:0 0 1rem;line-height:1.6;">${escapeHtml(p.desc)}</p>
+      <div style="border:1px solid #d4d4d4;background:#f7f7f7;padding:1rem;margin-bottom:1.25rem;" class="mono-num">
+        <div class="preview-dots">
+          <span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span>
+          <span style="font-size:0.65rem;color:#737373;margin-left:0.25rem;text-transform:uppercase;font-weight:700;">System UI Preview</span>
+        </div>
+        ${p.miniPreview}
+      </div>
+      <ul style="list-style:none;padding:0;margin:0 0 1.5rem;display:flex;flex-direction:column;gap:0.5rem;font-size:0.875rem;">
+        ${p.highlights.map(h => `<li style="display:flex;gap:0.5rem;"><strong style="color:#000;">✓</strong><span>${escapeHtml(h)}</span></li>`).join('')}
+      </ul>
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+        <a href="${escapeHtml(p.url)}"${targetAttr} class="btn btn-primary">${escapeHtml(p.ctaLabel)}</a>
+        <a href="https://wa.me/94707082300?text=${encodeURIComponent('Hi Curtiss, I would like a demo/details for ' + p.title + '.')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Request Demo on WhatsApp ↗</a>
+      </div>
+    `;
+    projectModal.classList.add('open');
+  }
 
   function renderPortfolio(filter) {
     if (!portfolioGrid) return;
@@ -135,10 +315,17 @@
               <span class="mono-num" style="font-size:0.7rem;font-weight:700;${metricStyle}">${escapeHtml(p.metric)}</span>
             </div>
             <h3 style="font-size:1.25rem;font-weight:800;letter-spacing:-0.02em;margin:1rem 0 0;">${escapeHtml(p.title)}</h3>
-            <p style="margin-top:0.625rem;font-size:0.875rem;line-height:1.6;${textStyle}">${escapeHtml(p.desc)}</p>
+            <p style="margin-top:0.5rem;font-size:0.875rem;line-height:1.55;${textStyle}">${escapeHtml(p.desc)}</p>
+            <div class="preview-frame mono-num">
+              <div class="preview-dots">
+                <span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span>
+              </div>
+              ${p.miniPreview}
+            </div>
           </div>
           <div class="card-footer-link" style="${borderStyle}">
             <a href="${escapeHtml(p.url)}"${targetAttr}>${escapeHtml(p.ctaLabel)}</a>
+            <button type="button" data-preview-id="${escapeHtml(p.id)}" style="background:none;border:0;color:inherit;font-size:0.75rem;font-weight:700;text-decoration:underline;cursor:pointer;">Preview</button>
           </div>
         </article>
       `;
@@ -154,6 +341,20 @@
       btn.classList.add('active');
       renderPortfolio(btn.getAttribute('data-filter'));
     });
+
+    portfolioGrid.addEventListener('click', function (e) {
+      const prevBtn = e.target.closest('[data-preview-id]');
+      if (prevBtn) {
+        openProjectPreview(prevBtn.getAttribute('data-preview-id'));
+      }
+    });
+
+    if (closeProjectModalBtn && projectModal) {
+      closeProjectModalBtn.addEventListener('click', () => projectModal.classList.remove('open'));
+      projectModal.addEventListener('click', (e) => {
+        if (e.target === projectModal) projectModal.classList.remove('open');
+      });
+    }
   }
 
   // ---- FAQ Accordion ----
@@ -195,6 +396,22 @@
       });
     }
   }
+
+  // ---- Live CurtissPOS Embed Loader (pos.html) ----
+  const realPosFrame = document.getElementById('realPosFrame');
+  const realPosPlaceholder = document.getElementById('realPosPlaceholder');
+  function loadRealPosIframe() {
+    if (!realPosFrame) return;
+    if (!realPosFrame.getAttribute('src')) {
+      realPosFrame.setAttribute('src', '../CurtissPOS%20Demo/POS/pos.php');
+    }
+    if (realPosPlaceholder) realPosPlaceholder.style.display = 'none';
+    realPosFrame.style.display = 'block';
+  }
+  const loadRealPosBtn = document.getElementById('loadRealPosBtn');
+  const loadRealPosBtn2 = document.getElementById('loadRealPosBtn2');
+  if (loadRealPosBtn) loadRealPosBtn.addEventListener('click', loadRealPosIframe);
+  if (loadRealPosBtn2) loadRealPosBtn2.addEventListener('click', loadRealPosIframe);
 
   // ---- POS Interactive Simulator (pos.html) ----
   const posCartList = document.getElementById('posCartList');
