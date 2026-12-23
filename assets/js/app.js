@@ -43,293 +43,55 @@
     });
   }
 
-  // ---- Portfolio Data & Filter (Home Page) ----
-  const PROJECTS = [
-    {
-      id: 'curtisstax',
-      title: 'CurtissTax',
-      category: 'web',
-      tag: 'Flagship Web App',
-      metric: 'Live · taxinvoice.trycurtiss.com',
-      desc: 'Instant browser-based Sri Lankan tax invoice generator with automatic VAT/SSCL math and print-ready PDF output.',
-      ctaLabel: 'Open Site ↗',
-      url: 'https://taxinvoice.trycurtiss.com',
-      featured: true,
-      miniPreview: `
-        <div style="display:flex;justify-content:space-between;border-bottom:1px solid #262626;padding-bottom:0.35rem;margin-bottom:0.35rem;font-weight:700;">
-          <span>TAX INVOICE #0148</span><span>LKR 171,100</span>
+  // ---- Portfolio, Partners, Project Detail & Developer Profile (from CURTISS_DATA) ----
+  const DATA = window.CURTISS_DATA || { DEVELOPERS: {}, PARTNERS: [], PROJECTS: [] };
+  const PROJECTS = DATA.PROJECTS || [];
+  const DEVELOPERS = DATA.DEVELOPERS || {};
+  const PARTNERS = DATA.PARTNERS || [];
+
+  function buildProjectCardHtml(p) {
+    const dev = DEVELOPERS[p.developerId] || { name: 'Curtiss', id: p.developerId };
+    const isDark = Boolean(p.featured);
+    const cardCls = isDark ? 'card card-lift card-dark project-card-link' : 'card card-lift project-card-link';
+    const tagCls = isDark ? 'card-tag card-tag-dark' : 'card-tag';
+    const textStyle = isDark ? 'color:#d4d4d4;' : 'color:#525252;';
+    const metricStyle = isDark ? 'color:#a3a3a3;' : 'color:#737373;';
+    const borderStyle = isDark ? 'border-color:#262626;' : '';
+    const logoHtml = p.logo
+      ? `<img src="${escapeHtml(p.logo)}" alt="${escapeHtml(p.title)} logo" class="project-logo-badge" loading="lazy">`
+      : `<span class="mono-num" style="font-size:0.7rem;font-weight:700;${metricStyle}">${escapeHtml(p.metric)}</span>`;
+
+    return `
+      <a href="project.html?slug=${encodeURIComponent(p.slug)}" class="${cardCls}">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;min-height:36px;">
+            <span class="${tagCls}">${escapeHtml(p.categoryLabel)}</span>
+            ${logoHtml}
+          </div>
+          <h3 style="font-size:1.25rem;font-weight:800;letter-spacing:-0.02em;margin:1rem 0 0;">${escapeHtml(p.title)}</h3>
+          <p style="margin-top:0.5rem;font-size:0.875rem;line-height:1.55;${textStyle}">${escapeHtml(p.shortDesc)}</p>
+          <div class="preview-frame mono-num">
+            <div class="preview-dots">
+              <span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span>
+            </div>
+            ${p.miniPreview}
+          </div>
         </div>
-        <div style="display:flex;justify-content:space-between;color:#a3a3a3;">
-          <span>VAT (18%)</span><span>LKR 26,100</span>
+        <div class="card-footer-link" style="${borderStyle}">
+          <span>View Project Details →</span>
+          <span style="font-size:0.75rem;font-weight:600;${metricStyle}">By ${escapeHtml(dev.name)}</span>
         </div>
-      `,
-      highlights: [
-        'Instant browser-based Sri Lankan VAT & SSCL invoice calculation',
-        'Sequential invoice numbering and clean PDF export',
-        'Zero installation — live at taxinvoice.trycurtiss.com'
-      ]
-    },
-    {
-      id: 'kandy-kids-pos',
-      title: 'Kandy Kids POS System',
-      category: 'pos',
-      tag: 'POS System',
-      metric: 'Retail & Apparel · Live Sync',
-      desc: 'High-volume retail point-of-sale billing, barcode checkout, and real-time stock tracking synced with online orders.',
-      ctaLabel: 'Try Live POS Demo →',
-      url: 'pos.html#pos-demo',
-      miniPreview: `
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.3rem;margin-bottom:0.35rem;">
-          <div style="background:#fff;border:1px solid #e5e5e5;padding:0.25rem;font-weight:700;">Kids Tee · 1,850</div>
-          <div style="background:#fff;border:1px solid #e5e5e5;padding:0.25rem;font-weight:700;">Baby Set · 2,400</div>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-weight:800;border-top:1px solid #d4d4d4;padding-top:0.25rem;">
-          <span>80mm Thermal Ready</span><span>SYNCED</span>
-        </div>
-      `,
-      highlights: [
-        'Barcode & size/color variant billing at the counter',
-        'Automatic stock deduction shared with Kandy Kids E-Commerce',
-        'Daily cashier shift closing & profit summaries'
-      ]
-    },
-    {
-      id: 'kandy-kids-web',
-      title: 'Kandy Kids E-Commerce',
-      category: 'web',
-      tag: 'E-Commerce Website',
-      metric: 'Mobile-First · POS Synced',
-      desc: 'Full online shopping platform connected directly to retail shop inventory for zero-oversell order fulfillment.',
-      ctaLabel: 'Explore Websites →',
-      url: 'websites.html',
-      miniPreview: `
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.25rem;margin-bottom:0.35rem;">
-          <div style="background:#fff;border:1px solid #e5e5e5;padding:0.25rem;text-align:center;">Apparel</div>
-          <div style="background:#fff;border:1px solid #e5e5e5;padding:0.25rem;text-align:center;">Toys</div>
-          <div style="background:#fff;border:1px solid #e5e5e5;padding:0.25rem;text-align:center;">Gear</div>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-weight:700;">
-          <span>Cart &amp; COD / PayHere</span><span>LIVE STOCK</span>
-        </div>
-      `,
-      highlights: [
-        'Mobile-first storefront with category & age filters',
-        'Real-time inventory sync with Kandy Kids POS',
-        'WhatsApp & online checkout workflows'
-      ]
-    },
-    {
-      id: 'falcon-erp',
-      title: 'Falcon Stationery ERP System',
-      category: 'erp',
-      tag: 'ERP System',
-      metric: 'Wholesale · Multi-Module',
-      desc: 'End-to-end ERP managing purchasing, wholesale inventory, suppliers, credit billing, and business reports.',
-      ctaLabel: 'Explore ERP Solutions →',
-      url: 'erp.html',
-      miniPreview: `
-        <div style="display:flex;justify-content:space-between;border-bottom:1px solid #d4d4d4;padding-bottom:0.25rem;margin-bottom:0.25rem;font-weight:700;">
-          <span>GRN #402 · Suppliers</span><span>+1,200 SKUs</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;color:#525252;">
-          <span>Wholesale Credit</span><span>A/R &amp; Stock Sync</span>
-        </div>
-      `,
-      highlights: [
-        'Purchase orders (PO), GRNs, and supplier payable tracking',
-        'Wholesale invoicing, credit limits, and aging statements',
-        'Connected directly to Falcon POS counters'
-      ]
-    },
-    {
-      id: 'falcon-pos',
-      title: 'Falcon POS System',
-      category: 'pos',
-      tag: 'POS System',
-      metric: 'High-SKU Stationery',
-      desc: 'Fast stationery counter POS built to handle thousands of SKUs alongside the Falcon ERP backend.',
-      ctaLabel: 'Try Live POS Demo →',
-      url: 'pos.html#pos-demo',
-      miniPreview: `
-        <div style="display:flex;justify-content:space-between;background:#fff;border:1px solid #e5e5e5;padding:0.25rem;margin-bottom:0.3rem;font-weight:700;">
-          <span>Scan: 890123456</span><span>A4 Book × 10</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-weight:800;">
-          <span>Retail &amp; Wholesale Price</span><span>LKR 4,500</span>
-        </div>
-      `,
-      highlights: [
-        'Instant barcode lookup across thousands of stationery SKUs',
-        'Retail & wholesale tier pricing at checkout',
-        'Direct stock & sales sync with Falcon Stationery ERP'
-      ]
-    },
-    {
-      id: 'agri-coop',
-      title: 'Agri Co OP System',
-      category: 'erp',
-      tag: 'Co-Op / ERP',
-      metric: 'Member & Stock Ledgers',
-      desc: 'Centralized platform for agricultural co-operative member accounts, collection, stock, and transparent reporting.',
-      ctaLabel: 'Explore ERP Solutions →',
-      url: 'erp.html',
-      miniPreview: `
-        <div style="display:flex;justify-content:space-between;border-bottom:1px solid #d4d4d4;padding-bottom:0.25rem;margin-bottom:0.25rem;font-weight:700;">
-          <span>Member #M-1048</span><span>Active Ledger</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;color:#525252;">
-          <span>Collection &amp; Inputs</span><span>Audit Ready</span>
-        </div>
-      `,
-      highlights: [
-        'Member registration, share ledgers, and transaction history',
-        'Fertilizer/seed distribution & harvest collection tracking',
-        'Committee-ready financial & stock summaries'
-      ]
-    },
-    {
-      id: 'dma-pos',
-      title: 'DMA POS System',
-      category: 'pos',
-      tag: 'POS System',
-      metric: 'Fast Counter Billing',
-      desc: 'Reliable retail & auto parts billing, barcode scanning, customer credit tracking, and daily profit reporting.',
-      ctaLabel: 'Try Live POS Demo →',
-      url: 'pos.html#pos-demo',
-      miniPreview: `
-        <div style="display:flex;justify-content:space-between;background:#fff;border:1px solid #e5e5e5;padding:0.25rem;margin-bottom:0.3rem;font-weight:700;">
-          <span>Bill #DMA-0892</span><span>Cash / Card</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-weight:800;">
-          <span>Low-Stock Alerts</span><span>ON</span>
-        </div>
-      `,
-      highlights: [
-        'Fast counter billing with cash, card, and credit tracking',
-        'Real-time stock alerts and supplier reorder tracking',
-        'Daily net profit & cashier shift reports'
-      ]
-    },
-    {
-      id: 'curtiss-books',
-      title: 'CurtissBooks',
-      category: 'erp',
-      tag: 'Accounting Software',
-      metric: 'Desktop & Local DB · P&L',
-      desc: 'Dedicated business bookkeeping and accounting platform for ledgers, expenses, invoicing, and financial statements.',
-      ctaLabel: 'Explore ERP & Books →',
-      url: 'erp.html',
-      miniPreview: `
-        <div style="display:flex;justify-content:space-between;border-bottom:1px solid #d4d4d4;padding-bottom:0.25rem;margin-bottom:0.25rem;font-weight:700;">
-          <span>Profit &amp; Loss</span><span>Trial Balance</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;color:#525252;">
-          <span>Double-Entry Ledger</span><span>Offline DB</span>
-        </div>
-      `,
-      highlights: [
-        'Double-entry accounting, chart of accounts, and journal entries',
-        'Expense tracking, customer/supplier ledgers, and P&L reports',
-        'Fast desktop performance with local database reliability'
-      ]
-    },
-    {
-      id: 'curtiss-sms',
-      title: 'CurtissSMS',
-      category: 'web',
-      tag: 'Messaging Platform',
-      metric: 'Bulk SMS · OTP & Alerts',
-      desc: 'Business SMS gateway and campaign platform for order alerts, OTP verification, and customer notifications.',
-      ctaLabel: 'Explore Web & SaaS →',
-      url: 'websites.html',
-      miniPreview: `
-        <div style="display:flex;justify-content:space-between;border-bottom:1px solid #d4d4d4;padding-bottom:0.25rem;margin-bottom:0.25rem;font-weight:700;">
-          <span>Sender ID: CURTISS</span><span>99.4% Delivered</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;color:#525252;">
-          <span>POS Receipts &amp; OTP API</span><span>REST Ready</span>
-        </div>
-      `,
-      highlights: [
-        'Transactional SMS alerts for POS invoices & e-commerce orders',
-        'OTP verification API for web and mobile apps',
-        'Targeted bulk promotional campaigns with delivery logs'
-      ]
-    }
-  ];
+      </a>
+    `;
+  }
 
   const portfolioGrid = document.getElementById('portfolioGrid');
   const portfolioFilters = document.getElementById('portfolioFilters');
-  const projectModal = document.getElementById('projectModal');
-  const projectModalBody = document.getElementById('projectModalBody');
-  const closeProjectModalBtn = document.getElementById('closeProjectModalBtn');
-
-  function openProjectPreview(id) {
-    const p = PROJECTS.find(item => item.id === id);
-    if (!p || !projectModal || !projectModalBody) return;
-    const isExternal = p.url.startsWith('http');
-    const targetAttr = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
-    projectModalBody.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem;">
-        <span class="card-tag" style="background:#000;color:#fff;border-color:#000;">${escapeHtml(p.tag)}</span>
-        <span class="mono-num" style="font-size:0.75rem;color:#525252;font-weight:700;">${escapeHtml(p.metric)}</span>
-      </div>
-      <h3 class="heading-tight" style="font-size:1.5rem;margin:0 0 0.5rem;">${escapeHtml(p.title)}</h3>
-      <p style="font-size:0.9375rem;color:#525252;margin:0 0 1rem;line-height:1.6;">${escapeHtml(p.desc)}</p>
-      <div style="border:1px solid #d4d4d4;background:#f7f7f7;padding:1rem;margin-bottom:1.25rem;" class="mono-num">
-        <div class="preview-dots">
-          <span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span>
-          <span style="font-size:0.65rem;color:#737373;margin-left:0.25rem;text-transform:uppercase;font-weight:700;">System UI Preview</span>
-        </div>
-        ${p.miniPreview}
-      </div>
-      <ul style="list-style:none;padding:0;margin:0 0 1.5rem;display:flex;flex-direction:column;gap:0.5rem;font-size:0.875rem;">
-        ${p.highlights.map(h => `<li style="display:flex;gap:0.5rem;"><strong style="color:#000;">✓</strong><span>${escapeHtml(h)}</span></li>`).join('')}
-      </ul>
-      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
-        <a href="${escapeHtml(p.url)}"${targetAttr} class="btn btn-primary">${escapeHtml(p.ctaLabel)}</a>
-        <a href="https://wa.me/94707082300?text=${encodeURIComponent('Hi Curtiss, I would like a demo/details for ' + p.title + '.')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Request Demo on WhatsApp ↗</a>
-      </div>
-    `;
-    projectModal.classList.add('open');
-  }
 
   function renderPortfolio(filter) {
     if (!portfolioGrid) return;
-    const items = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
-    portfolioGrid.innerHTML = items.map(p => {
-      const isDark = Boolean(p.featured);
-      const cardCls = isDark ? 'card card-lift card-dark' : 'card card-lift';
-      const tagCls = isDark ? 'card-tag card-tag-dark' : 'card-tag';
-      const textStyle = isDark ? 'color:#d4d4d4;' : 'color:#525252;';
-      const metricStyle = isDark ? 'color:#a3a3a3;' : 'color:#737373;';
-      const borderStyle = isDark ? 'border-color:#262626;' : '';
-      const isExternal = p.url.startsWith('http');
-      const targetAttr = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
-
-      return `
-        <article class="${cardCls}">
-          <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
-              <span class="${tagCls}">${escapeHtml(p.tag)}</span>
-              <span class="mono-num" style="font-size:0.7rem;font-weight:700;${metricStyle}">${escapeHtml(p.metric)}</span>
-            </div>
-            <h3 style="font-size:1.25rem;font-weight:800;letter-spacing:-0.02em;margin:1rem 0 0;">${escapeHtml(p.title)}</h3>
-            <p style="margin-top:0.5rem;font-size:0.875rem;line-height:1.55;${textStyle}">${escapeHtml(p.desc)}</p>
-            <div class="preview-frame mono-num">
-              <div class="preview-dots">
-                <span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span>
-              </div>
-              ${p.miniPreview}
-            </div>
-          </div>
-          <div class="card-footer-link" style="${borderStyle}">
-            <a href="${escapeHtml(p.url)}"${targetAttr}>${escapeHtml(p.ctaLabel)}</a>
-            <button type="button" data-preview-id="${escapeHtml(p.id)}" style="background:none;border:0;color:inherit;font-size:0.75rem;font-weight:700;text-decoration:underline;cursor:pointer;">Preview</button>
-          </div>
-        </article>
-      `;
-    }).join('');
+    const items = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.filterGroup === filter);
+    portfolioGrid.innerHTML = items.map(buildProjectCardHtml).join('');
   }
 
   if (portfolioGrid && portfolioFilters) {
@@ -341,20 +103,152 @@
       btn.classList.add('active');
       renderPortfolio(btn.getAttribute('data-filter'));
     });
+  }
 
-    portfolioGrid.addEventListener('click', function (e) {
-      const prevBtn = e.target.closest('[data-preview-id]');
-      if (prevBtn) {
-        openProjectPreview(prevBtn.getAttribute('data-preview-id'));
-      }
-    });
+  // ---- Partners Strip (index.html) ----
+  const partnersGrid = document.getElementById('partnersGrid');
+  if (partnersGrid && PARTNERS.length) {
+    partnersGrid.innerHTML = PARTNERS.map(partner => `
+      <div class="partner-logo-card" title="${escapeHtml(partner.name)}">
+        <img src="${escapeHtml(partner.logo)}" alt="${escapeHtml(partner.name)}" loading="lazy">
+      </div>
+    `).join('');
+  }
 
-    if (closeProjectModalBtn && projectModal) {
-      closeProjectModalBtn.addEventListener('click', () => projectModal.classList.remove('open'));
-      projectModal.addEventListener('click', (e) => {
-        if (e.target === projectModal) projectModal.classList.remove('open');
-      });
-    }
+  // ---- Project Detail Page (project.html) ----
+  const projectDetailRoot = document.getElementById('projectDetailRoot');
+  if (projectDetailRoot && PROJECTS.length) {
+    const params = new URLSearchParams(window.location.search);
+    const pathMatch = window.location.pathname.match(/\/projects\/([a-zA-Z0-9-]+)/);
+    const slug = params.get('slug') || (pathMatch ? pathMatch[1] : '') || PROJECTS[0].slug;
+    const p = PROJECTS.find(item => item.slug === slug) || PROJECTS[0];
+    const dev = DEVELOPERS[p.developerId] || DEVELOPERS['susara-senarathne'];
+
+    document.title = `${p.title} — Curtiss Software Solutions`;
+
+    const waText = `Hi Curtiss, I'm interested in a solution similar to ${p.title}.`;
+    const liveBtnHtml = p.url
+      ? `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Visit Live Site ↗</a>`
+      : '';
+    const logoHeaderHtml = p.logo
+      ? `<div style="margin-bottom:1.5rem;"><img src="${escapeHtml(p.logo)}" alt="${escapeHtml(p.title)}" style="max-height:64px;max-width:200px;object-fit:contain;"></div>`
+      : '';
+
+    projectDetailRoot.innerHTML = `
+      <section class="hero-pad">
+        <div class="container">
+          <a href="index.html#home-work" class="breadcrumb">← Back to Portfolio</a>
+          <div class="grid-12" style="align-items:start;">
+            <div class="col-span-7">
+              ${logoHeaderHtml}
+              <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;">
+                <span class="card-tag" style="background:#000;color:#fff;border-color:#000;">${escapeHtml(p.categoryLabel)}</span>
+                <span class="mono-num" style="font-size:0.75rem;font-weight:700;color:var(--subtle);">${escapeHtml(p.metric)}</span>
+              </div>
+              <h1 class="display-tight" style="font-size:clamp(2.4rem,5vw,4.25rem);">${escapeHtml(p.title)}</h1>
+              <p class="hero-sub" style="margin-top:1.5rem;">${escapeHtml(p.overview)}</p>
+              <div class="hero-actions">
+                ${liveBtnHtml}
+                <a href="https://wa.me/94707082300?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener noreferrer" class="btn ${p.url ? 'btn-outline' : 'btn-primary'} btn-lg">
+                  Request Similar Solution on WhatsApp ↗
+                </a>
+              </div>
+            </div>
+            <div class="col-span-5">
+              <div class="card card-featured card-surface" style="padding:2rem;">
+                <div class="eyebrow" style="margin-bottom:0.75rem;">System Preview</div>
+                <div class="preview-frame mono-num" style="margin-top:0;background:#ffffff;padding:1.25rem;">
+                  <div class="preview-dots">
+                    <span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span>
+                  </div>
+                  ${p.miniPreview}
+                </div>
+                <div style="margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid var(--line-dark);">
+                  <div class="eyebrow" style="margin-bottom:0.75rem;">Key Highlights</div>
+                  <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.625rem;font-size:0.875rem;color:#262626;">
+                    ${p.highlights.map(h => `<li style="display:flex;gap:0.5rem;"><strong style="color:#000;">✓</strong><span>${escapeHtml(h)}</span></li>`).join('')}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad bg-surface" style="border-bottom:0;">
+        <div class="container">
+          <div class="card card-featured" style="padding:2.25rem;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
+            <div style="display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;">
+              <div class="dev-avatar">${escapeHtml(dev.initials)}</div>
+              <div>
+                <div class="eyebrow" style="margin-bottom:0.25rem;">Developer Attribution</div>
+                <h2 class="heading-tight" style="font-size:1.5rem;margin:0;">Developed by ${escapeHtml(dev.name)}</h2>
+                <p style="margin:0.35rem 0 0;font-size:0.875rem;color:var(--muted);max-width:36rem;">${escapeHtml(dev.role)} · ${escapeHtml(dev.location)}</p>
+              </div>
+            </div>
+            <a href="developer.html?id=${encodeURIComponent(dev.id)}" class="btn btn-primary">
+              Visit Developer Profile →
+            </a>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  // ---- Developer Profile Page (developer.html) ----
+  const developerProfileRoot = document.getElementById('developerProfileRoot');
+  if (developerProfileRoot) {
+    const params = new URLSearchParams(window.location.search);
+    const pathMatch = window.location.pathname.match(/\/developers\/([a-zA-Z0-9-]+)/);
+    const devId = params.get('id') || (pathMatch ? pathMatch[1] : '') || 'susara-senarathne';
+    const dev = DEVELOPERS[devId] || DEVELOPERS['susara-senarathne'];
+    const devProjects = PROJECTS.filter(p => p.developerId === dev.id);
+
+    document.title = `${dev.name} — Developer Profile | Curtiss.`;
+
+    developerProfileRoot.innerHTML = `
+      <section class="hero-pad">
+        <div class="container">
+          <a href="index.html#home-work" class="breadcrumb">← Back to Portfolio</a>
+          <div class="grid-12" style="align-items:start;">
+            <div class="col-span-8">
+              <div style="display:flex;align-items:center;gap:1.25rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+                <div class="dev-avatar">${escapeHtml(dev.initials)}</div>
+                <div>
+                  <p class="eyebrow" style="margin-bottom:0.25rem;">${escapeHtml(dev.role)}</p>
+                  <h1 class="display-tight" style="font-size:clamp(2.25rem,5vw,4rem);">${escapeHtml(dev.name)}</h1>
+                </div>
+              </div>
+              <p class="hero-sub" style="margin-top:0.5rem;">${escapeHtml(dev.bio)}</p>
+              <div style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:0.5rem;">
+                ${dev.skills.map(s => `<span class="card-tag">${escapeHtml(s)}</span>`).join('')}
+              </div>
+              <div class="hero-actions" style="margin-top:2rem;">
+                ${dev.socials.map((s, idx) => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="btn ${idx === 0 ? 'btn-primary' : 'btn-outline'}">${escapeHtml(s.label)}</a>`).join('')}
+              </div>
+            </div>
+            <div class="col-span-4 hero-aside">
+              <div class="eyebrow" style="margin-bottom:0.5rem;">Location</div>
+              <div style="font-weight:700;margin-bottom:1.5rem;">${escapeHtml(dev.location)}</div>
+              <div style="padding-top:1.5rem;border-top:1px solid var(--line);">
+                <div class="mono-num" style="font-size:2.5rem;font-weight:900;letter-spacing:-0.03em;">${devProjects.length}</div>
+                <div style="font-size:0.75rem;color:var(--subtle);margin-top:0.25rem;">Published portfolio projects</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad bg-surface" style="border-bottom:0;">
+        <div class="container">
+          <p class="eyebrow">Portfolio</p>
+          <h2 class="heading-tight section-title" style="margin-bottom:2rem;">Projects by ${escapeHtml(dev.name)}</h2>
+          <div class="grid-3">
+            ${devProjects.map(buildProjectCardHtml).join('')}
+          </div>
+        </div>
+      </section>
+    `;
   }
 
   // ---- FAQ Accordion ----
@@ -392,12 +286,12 @@
         let body = `Hi Curtiss Team,\n\nI'm interested in: ${service}.`;
         if (biz) body += `\nBusiness Name: ${biz}`;
         if (details) body += `\nRequirements:\n${details}`;
-        window.location.href = `mailto:hello@trycurtiss.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        window.location.href = `mailto:trycurtiss@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       });
     }
   }
 
-  // ---- Live CurtissPOS Embed Loader (pos.html) ----
+  // ---- Live CurtissPOS Embed & Scroll-to-Fullscreen Showcase (pos.html) ----
   const realPosFrame = document.getElementById('realPosFrame');
   const realPosPlaceholder = document.getElementById('realPosPlaceholder');
   function loadRealPosIframe() {
@@ -412,6 +306,346 @@
   const loadRealPosBtn2 = document.getElementById('loadRealPosBtn2');
   if (loadRealPosBtn) loadRealPosBtn.addEventListener('click', loadRealPosIframe);
   if (loadRealPosBtn2) loadRealPosBtn2.addEventListener('click', loadRealPosIframe);
+
+  // ---- Site-wide Google Demo User (localStorage) ----
+  const GOOGLE_CLIENT_ID = '463635801469-mfavpg13r27mlusgvpjk3u95fsqtoj9f.apps.googleusercontent.com';
+  let gisInitialized = false;
+  let onAuthUnlockCallbacks = [];
+
+  function getDemoUser() {
+    try {
+      const raw = localStorage.getItem('curtiss_demo_user');
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function decodeJwtPayload(token) {
+    const part = token.split('.')[1];
+    const base64 = part.replace(/-/g, '+').replace(/_/g, '/');
+    const json = decodeURIComponent(atob(base64).split('').map(c =>
+      '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
+    ).join(''));
+    return JSON.parse(json);
+  }
+
+  function renderGisButtonInto(containerEl, noticeEl) {
+    if (!containerEl) return;
+    if (window.google && window.google.accounts && window.google.accounts.id) {
+      if (!gisInitialized) {
+        gisInitialized = true;
+        window.google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: function (response) {
+            try {
+              const payload = decodeJwtPayload(response.credential);
+              localStorage.setItem('curtiss_demo_user', JSON.stringify({
+                name: payload.name || payload.email,
+                email: payload.email || ''
+              }));
+              renderHeaderAuth();
+              closeSiteAuthModal();
+              onAuthUnlockCallbacks.forEach(fn => fn());
+            } catch (err) {
+              if (noticeEl) {
+                noticeEl.style.display = 'block';
+                noticeEl.textContent = 'Google sign-in failed. Please try again.';
+              }
+            }
+          }
+        });
+      }
+      containerEl.innerHTML = '';
+      window.google.accounts.id.renderButton(containerEl, {
+        theme: 'outline',
+        size: 'large',
+        type: 'standard',
+        shape: 'rectangular',
+        text: 'signin_with',
+        width: 280
+      });
+    } else {
+      setTimeout(() => renderGisButtonInto(containerEl, noticeEl), 300);
+    }
+  }
+
+  function closeSiteAuthModal() {
+    const modal = document.getElementById('siteAuthModal');
+    if (modal) modal.classList.remove('open');
+  }
+
+  function openSiteAuthModal() {
+    let modal = document.getElementById('siteAuthModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'siteAuthModal';
+      modal.className = 'modal-backdrop';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.innerHTML = `
+        <div class="modal-box" style="max-width:26rem;text-align:center;padding:2rem;">
+          <div class="badge-live" style="margin-bottom:0.875rem;"><span class="dot-live"></span>Curtiss Account</div>
+          <h3 class="heading-tight" style="font-size:1.5rem;margin:0 0 0.5rem;">Sign in to Curtiss.</h3>
+          <p style="font-size:0.875rem;color:#525252;margin:0 0 1.5rem;line-height:1.55;">
+            Sign in with Google to access live interactive demos across the site.
+          </p>
+          <div id="siteModalGisBtn" style="display:flex;justify-content:center;min-height:44px;"></div>
+          <button type="button" id="siteModalCloseBtn" style="margin-top:1.25rem;background:none;border:0;font-size:0.8125rem;font-weight:700;color:#525252;text-decoration:underline;cursor:pointer;">Cancel</button>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeSiteAuthModal();
+      });
+      document.getElementById('siteModalCloseBtn').addEventListener('click', closeSiteAuthModal);
+    }
+    modal.classList.add('open');
+    renderGisButtonInto(document.getElementById('siteModalGisBtn'), null);
+  }
+
+  function renderHeaderAuth() {
+    const user = getDemoUser();
+    const headerCta = document.querySelector('.header-cta');
+    if (!headerCta) return;
+
+    const existing = document.getElementById('siteUserBadge');
+    if (existing) existing.remove();
+    const existingBtn = document.getElementById('headerSignInBtn');
+    if (existingBtn) existingBtn.remove();
+
+    let wrap = document.getElementById('headerRightGroup');
+    if (!wrap) {
+      wrap = document.createElement('div');
+      wrap.id = 'headerRightGroup';
+      wrap.style.cssText = 'display:none;align-items:center;gap:0.75rem;flex-shrink:0;';
+      if (window.innerWidth >= 900) wrap.style.display = 'inline-flex';
+      window.addEventListener('resize', () => {
+        wrap.style.display = window.innerWidth >= 900 ? 'inline-flex' : 'none';
+      });
+      headerCta.parentNode.insertBefore(wrap, headerCta);
+      wrap.appendChild(headerCta);
+    }
+
+    if (user) {
+      const badge = document.createElement('div');
+      badge.id = 'siteUserBadge';
+      badge.style.cssText = 'display:inline-flex;align-items:center;gap:0.5rem;font-size:0.75rem;font-weight:700;color:#000;border:1px solid #d4d4d4;padding:0.45rem 0.75rem;background:#fafafa;';
+      badge.innerHTML = `<span class="dot-live"></span><span>${escapeHtml(user.name || user.email)}</span><button type="button" id="siteSignOutBtn" style="background:none;border:0;color:#737373;text-decoration:underline;cursor:pointer;font-size:0.7rem;padding:0;margin-left:0.25rem;">Sign out</button>`;
+      wrap.insertBefore(badge, headerCta);
+
+      document.getElementById('siteSignOutBtn').addEventListener('click', () => {
+        localStorage.removeItem('curtiss_demo_user');
+        window.location.reload();
+      });
+    } else {
+      const signInBtn = document.createElement('button');
+      signInBtn.id = 'headerSignInBtn';
+      signInBtn.type = 'button';
+      signInBtn.className = 'btn btn-outline btn-sm';
+      signInBtn.textContent = 'Sign in';
+      signInBtn.addEventListener('click', openSiteAuthModal);
+      wrap.insertBefore(signInBtn, headerCta);
+    }
+  }
+  renderHeaderAuth();
+
+  // ---- Inline POS & Admin Dashboard Experiences (pos.html) ----
+  const showcaseConfigs = [
+    {
+      trackId: 'posScrollTrack',
+      innerId: 'posEmbedInner',
+      containerId: 'realPosContainer',
+      gateId: 'posAuthGate',
+      gisId: 'gisButtonContainer',
+      noticeId: 'gisNotice',
+      frameId: 'stagePosFrame',
+      src: '../CurtissPOS%20Demo/POS/pos.php'
+    },
+    {
+      trackId: 'adminScrollTrack',
+      innerId: 'adminEmbedInner',
+      containerId: 'adminRealContainer',
+      gateId: 'adminAuthGate',
+      gisId: 'adminGisButtonContainer',
+      noticeId: null,
+      frameId: 'stageAdminFrame',
+      src: '../CurtissPOS%20Demo/POS/dashboard.php'
+    }
+  ];
+
+  const activeTracks = showcaseConfigs
+    .map(cfg => ({
+      ...cfg,
+      track: document.getElementById(cfg.trackId),
+      inner: document.getElementById(cfg.innerId),
+      container: document.getElementById(cfg.containerId),
+      gate: document.getElementById(cfg.gateId),
+      gis: document.getElementById(cfg.gisId),
+      notice: cfg.noticeId ? document.getElementById(cfg.noticeId) : null,
+      frame: document.getElementById(cfg.frameId),
+      currentE: 0,
+      targetE: 0
+    }))
+    .filter(t => t.track && t.container);
+
+  if (activeTracks.length) {
+    // Prevent iframe autofocus from jumping the page on initial load
+    if ('scrollRestoration' in history && !window.location.hash) {
+      history.scrollRestoration = 'manual';
+      window.scrollTo(0, 0);
+    }
+
+    function loadTrackFrameIfNear(t, trackRect) {
+      if (!getDemoUser() || !t.frame || t.frame.getAttribute('src')) return;
+      if (trackRect.top < window.innerHeight * 0.85 && trackRect.bottom > 0) {
+        t.frame.setAttribute('src', t.src);
+      }
+    }
+
+    function unlockAllTracks() {
+      if (!getDemoUser()) return;
+      activeTracks.forEach(t => {
+        if (t.gate) t.gate.classList.add('hidden');
+        if (t.frame) {
+          t.frame.style.display = 'block';
+          t.frame.style.opacity = '1';
+          loadTrackFrameIfNear(t, t.track.getBoundingClientRect());
+        }
+      });
+    }
+
+    onAuthUnlockCallbacks.push(unlockAllTracks);
+
+    // Click inside preview container to enable scrolling/interacting inside the iframe
+    activeTracks.forEach(t => {
+      t.container.addEventListener('click', () => {
+        if (!getDemoUser()) return;
+        activeTracks.forEach(other => {
+          if (other !== t) other.container.classList.remove('is-interactive');
+        });
+        t.container.classList.add('is-interactive');
+      });
+    });
+
+    // Click outside or press Escape to return scroll control to the main page
+    document.addEventListener('click', (e) => {
+      activeTracks.forEach(t => {
+        if (!t.container.contains(e.target)) {
+          t.container.classList.remove('is-interactive');
+        }
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        activeTracks.forEach(t => t.container.classList.remove('is-interactive'));
+      }
+    });
+
+    if (getDemoUser()) {
+      unlockAllTracks();
+    } else {
+      activeTracks.forEach(t => renderGisButtonInto(t.gis, t.notice));
+    }
+
+    let animRunning = false;
+
+    function computeTargets() {
+      let anyInView = false;
+      activeTracks.forEach(t => {
+        const trackRect = t.track.getBoundingClientRect();
+        loadTrackFrameIfNear(t, trackRect);
+        const scrollable = t.track.offsetHeight - window.innerHeight;
+        if (scrollable <= 0) return;
+
+        const p = Math.min(1, Math.max(0, -trackRect.top / scrollable));
+        const inView = trackRect.top < window.innerHeight * 0.5 && trackRect.bottom > window.innerHeight * 0.35;
+        if (inView) {
+          anyInView = true;
+        } else {
+          t.container.classList.remove('is-interactive');
+        }
+
+        let expand = 0;
+        if (p > 0 && p < 0.42) {
+          expand = p / 0.42;
+        } else if (p >= 0.42 && p <= 0.66) {
+          expand = 1;
+        } else if (p > 0.66 && p < 1) {
+          expand = 1 - (p - 0.66) / 0.34;
+        }
+        // Smoothstep target
+        t.targetE = expand * expand * (3 - 2 * expand);
+      });
+
+      document.body.classList.toggle('hide-top-nav', anyInView);
+    }
+
+    function tickAnimations() {
+      let needsNextFrame = false;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const basePadX = Math.max(16, (vw - Math.min(vw - 32, 1488)) / 2);
+      const basePadY = 24;
+
+      activeTracks.forEach(t => {
+        const diff = t.targetE - t.currentE;
+        if (Math.abs(diff) > 0.0008) {
+          t.currentE += diff * 0.14;
+          needsNextFrame = true;
+        } else {
+          t.currentE = t.targetE;
+        }
+
+        const e = t.currentE;
+        // GPU-composited scale + clip-path inset (zero iframe reflow)
+        const scale = 0.94 + 0.06 * e;
+        const insetX = Math.max(0, (1 - e) * basePadX);
+        const insetY = Math.max(0, (1 - e) * basePadY);
+
+        t.container.style.transform = `scale(${scale.toFixed(4)})`;
+        t.container.style.clipPath = `inset(${insetY.toFixed(1)}px ${insetX.toFixed(1)}px ${insetY.toFixed(1)}px ${insetX.toFixed(1)}px)`;
+        t.container.style.setProperty('--frame-border-opacity', String(Math.max(0, 1 - e * 1.3)));
+      });
+
+      if (needsNextFrame) {
+        requestAnimationFrame(tickAnimations);
+      } else {
+        animRunning = false;
+      }
+    }
+
+    function startAnimLoop() {
+      computeTargets();
+      if (!animRunning) {
+        animRunning = true;
+        requestAnimationFrame(tickAnimations);
+      }
+    }
+
+    window.addEventListener('scroll', startAnimLoop, { passive: true });
+    window.addEventListener('resize', startAnimLoop, { passive: true });
+    startAnimLoop();
+  }
+
+  // ---- Smooth Scroll Reveal for Cards & Headings ----
+  const revealTargets = document.querySelectorAll('.card, .section-title');
+  if (revealTargets.length && 'IntersectionObserver' in window) {
+    const revealObs = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+    revealTargets.forEach(el => {
+      el.classList.add('reveal-on-scroll');
+      revealObs.observe(el);
+    });
+  }
 
   // ---- POS Interactive Simulator (pos.html) ----
   const posCartList = document.getElementById('posCartList');

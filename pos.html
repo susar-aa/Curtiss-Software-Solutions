@@ -15,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
 
@@ -52,7 +53,7 @@
   </header>
 
   <main style="flex:1;">
-    <section class="hero-pad">
+    <section id="pos-hero" class="hero-pad">
       <div class="container">
         <a href="index.html" class="breadcrumb">← Back to Home</a>
         <div class="grid-12" style="align-items:start;">
@@ -134,34 +135,28 @@
       </div>
     </section>
 
-    <section id="live-pos-embed" class="section-pad bg-surface">
-      <div class="container">
-        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.5rem;">
-          <div>
-            <p class="eyebrow">Live System Experience · No Login Required</p>
-            <h2 class="heading-tight section-title">Experience the real CurtissPOS system.</h2>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
-            <button type="button" id="loadRealPosBtn" class="btn btn-primary btn-sm">Load Live POS Terminal</button>
-            <a href="../CurtissPOS%20Demo/POS/pos.php" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open Fullscreen ↗</a>
-          </div>
-        </div>
-        <div id="realPosContainer" style="border:2px solid #000;background:#fff;min-height:420px;display:flex;align-items:center;justify-content:center;position:relative;">
-          <div id="realPosPlaceholder" style="text-align:center;padding:3rem 1.5rem;max-width:32rem;">
-            <div class="badge-live" style="margin-bottom:1rem;"><span class="dot-live"></span>Auto-Login Demo Ready</div>
-            <h3 class="heading-tight" style="font-size:1.5rem;margin-bottom:0.5rem;">Real CurtissPOS Billing Terminal</h3>
-            <p style="font-size:0.875rem;color:var(--muted);margin-bottom:1.5rem;">
-              Click below to load the actual CurtissPOS application directly inside this window (no username or password required), or open it fullscreen in a new tab.
-            </p>
-            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;">
-              <button type="button" id="loadRealPosBtn2" class="btn btn-primary">Launch Embedded POS</button>
-              <a href="../CurtissPOS%20Demo/POS/pos.php" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Open in New Tab ↗</a>
+    <div id="posScrollTrack" class="pos-scroll-track">
+      <section id="live-pos-embed" class="pos-inline-section bg-surface">
+        <div id="posEmbedInner" class="container" style="max-width:96rem;width:100%;transition:padding 0.1s linear;">
+          <div id="realPosContainer" class="pos-inline-frame-box">
+            <!-- Blurred White Faded Gate (Shown if not logged in) -->
+            <div id="posAuthGate" class="pos-auth-gate">
+              <div class="pos-auth-card">
+                <div class="badge-live" style="margin-bottom:1rem;"><span class="dot-live"></span>Live Interactive Demo</div>
+                <h2 class="heading-tight" style="font-size:1.75rem;color:#000;margin:0;">Do you want to experience CurtissPOS live?</h2>
+                <p style="margin:0.875rem 0 1.75rem;font-size:0.9375rem;color:#525252;line-height:1.6;">
+                  Sign in with Google to unlock the live POS billing terminal and Admin Dashboard — no extra setup required.
+                </p>
+                <div id="gisButtonContainer" style="display:flex;justify-content:center;min-height:44px;"></div>
+                <div id="gisNotice" style="display:none;margin-top:0.875rem;font-size:0.75rem;color:#737373;background:#f7f7f7;border:1px solid #e5e5e5;padding:0.65rem;"></div>
+              </div>
             </div>
+
+            <iframe id="stagePosFrame" title="CurtissPOS Live Terminal" class="pos-stage-frame" style="display:none;"></iframe>
           </div>
-          <iframe id="realPosFrame" title="CurtissPOS Live Demo" style="display:none;width:100%;height:760px;border:0;"></iframe>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <section class="section-pad">
       <div class="container">
@@ -176,6 +171,27 @@
         </div>
       </div>
     </section>
+
+    <!-- Admin Dashboard Live Preview -->
+    <div id="adminScrollTrack" class="pos-scroll-track">
+      <section id="live-admin-embed" class="pos-inline-section bg-surface">
+        <div id="adminEmbedInner" class="container" style="max-width:96rem;width:100%;transition:padding 0.1s linear;">
+          <div id="adminRealContainer" class="pos-inline-frame-box">
+            <div id="adminAuthGate" class="pos-auth-gate">
+              <div class="pos-auth-card">
+                <div class="badge-live" style="margin-bottom:1rem;"><span class="dot-live"></span>Live Interactive Demo</div>
+                <h2 class="heading-tight" style="font-size:1.75rem;color:#000;margin:0;">Do you want to experience the Admin Dashboard live?</h2>
+                <p style="margin:0.875rem 0 1.75rem;font-size:0.9375rem;color:#525252;line-height:1.6;">
+                  Sign in with Google to unlock live sales analytics, stock reports, and multi-branch controls.
+                </p>
+                <div id="adminGisButtonContainer" style="display:flex;justify-content:center;min-height:44px;"></div>
+              </div>
+            </div>
+            <iframe id="stageAdminFrame" title="CurtissPOS Admin Dashboard" class="pos-stage-frame" style="display:none;"></iframe>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <section class="section-pad" style="border-bottom:0;">
       <div class="container">
