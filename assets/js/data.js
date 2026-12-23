@@ -4,13 +4,23 @@
       id: 'susara-senarathne',
       name: 'Susara Senarathne',
       role: 'Founder & Lead Systems Architect',
-      location: 'Kurunegala & Kandy, Sri Lanka',
+      location: 'Kurunegala, Sri Lanka 🇱🇰',
+      birthday: '2006.04.19',
+      whatsappDisplay: '076 140 7875',
+      whatsappUrl: 'https://wa.me/94761407875',
+      email: 'its.susara@gmail.com',
       initials: 'SS',
       bio: 'Full-stack software engineer specializing in high-speed POS terminals, custom multi-branch ERP platforms, e-commerce sync engines, and browser-based Sri Lankan business tools like CurtissTax.',
       skills: ['POS Systems', 'ERP Architecture', 'E-Commerce Sync', 'PHP / Laravel', 'JavaScript / Electron', 'MySQL'],
       socials: [
-        { label: 'WhatsApp ↗', url: 'https://wa.me/94707082300?text=Hi%20Susara%2C%20I%27d%20like%20to%20discuss%20a%20project.' },
-        { label: 'Email ↗', url: 'mailto:trycurtiss@gmail.com' },
+        { label: 'WhatsApp ↗', url: 'https://wa.me/94761407875', primary: true },
+        { label: 'Email ↗', url: 'mailto:its.susara@gmail.com' },
+        { label: 'GitHub ↗', url: 'https://github.com/susar-aa' },
+        { label: 'LinkedIn ↗', url: 'https://www.linkedin.com/in/susara-senarathne-121ba5312/' },
+        { label: 'Instagram ↗', url: 'https://www.instagram.com/susar.aa/' },
+        { label: 'Facebook ↗', url: 'https://www.facebook.com/profile.php?id=61590768809448' },
+        { label: 'TikTok ↗', url: 'https://www.tiktok.com/@susar.aa' },
+        { label: 'Snapchat ↗', url: 'https://www.snapchat.com/@susara-aa?share_id=ktomX62K8vk&locale=en-GB' },
         { label: 'CurtissTax ↗', url: 'https://taxinvoice.trycurtiss.com' }
       ]
     },
@@ -30,13 +40,62 @@
   };
 
   const PARTNERS = [
-    { name: 'Kandy Kids', logo: 'partners/Kandy Kids Logo.png' },
-    { name: 'Falcon Stationery', logo: 'partners/Falcon Logo.png' },
-    { name: 'DMA Auto', logo: 'partners/DMA Logo.png' },
-    { name: 'Agri Pro', logo: 'partners/Agri Pro Logo.png' },
-    { name: 'Queen Nails by Dil', logo: 'partners/Queen Nail by Dill Logo.png' },
-    { name: 'Nail Lounge Kurunegala', logo: 'partners/Nail Longe Logo.png' },
-    { name: 'Tiny Togs Baby Care', logo: 'partners/Tiny Togs Baby Care Logo.png' }
+    {
+      name: 'Kandy Kids',
+      logo: 'partners/Kandy Kids Logo.png',
+      industry: 'Kids Apparel & Baby Care',
+      location: 'Kandy, Sri Lanka',
+      summary: 'High-volume retail store and online storefront powered by a unified Curtiss POS and e-commerce inventory sync.',
+      projectSlug: 'kandy-kids-pos'
+    },
+    {
+      name: 'Falcon Stationery',
+      logo: 'partners/Falcon Logo.png',
+      industry: 'Wholesale & Retail Stationery',
+      location: 'Sri Lanka',
+      summary: 'Large-SKU stationery distributor running end-to-end wholesale purchasing, stock control, and counter billing on Falcon ERP & POS.',
+      projectSlug: 'falcon-stationery-erp'
+    },
+    {
+      name: 'DMA Auto',
+      logo: 'partners/DMA Logo.png',
+      industry: 'Automotive & Retail',
+      location: 'Sri Lanka',
+      summary: 'Streamlined counter billing, barcode inventory control, customer credit tracking, and daily profit reporting.',
+      projectSlug: 'dma-pos'
+    },
+    {
+      name: 'Agri Pro',
+      logo: 'partners/Agri Pro Logo.png',
+      industry: 'Agricultural Co-Operative',
+      location: 'Sri Lanka',
+      summary: 'Centralized co-operative platform managing member ledgers, agricultural inputs, harvest collection, and audit reporting.',
+      projectSlug: 'agri-co-op'
+    },
+    {
+      name: 'Queen Nails by Dil',
+      logo: 'partners/Queen Nail by Dill Logo.png',
+      industry: 'Luxury Beauty & Nail Salon',
+      location: 'Kurunegala, Sri Lanka',
+      summary: 'Mobile-first salon website featuring service catalogs, nail-art gallery, client reviews, local SEO, and digital booking passes.',
+      projectSlug: 'queen-nails-by-dil'
+    },
+    {
+      name: 'Nail Lounge Kurunegala',
+      logo: 'partners/Nail Longe Logo.png',
+      industry: 'Nail Salon & Loyalty Club',
+      location: 'Kurunegala, Sri Lanka',
+      summary: 'Editorial salon booking website with responsive service menus, 20/50 Loyalty Club flow, and WhatsApp booking.',
+      projectSlug: 'nail-lounge-kurunegala'
+    },
+    {
+      name: 'Tiny Togs Baby Care',
+      logo: 'partners/Tiny Togs Baby Care Logo.png',
+      industry: 'Baby Care & Retail',
+      location: 'Sri Lanka',
+      summary: 'Retail brand partner supported with tailored point-of-sale and inventory management workflows.',
+      projectSlug: null
+    }
   ];
 
   const PROJECTS = [
@@ -48,6 +107,7 @@
       categoryLabel: 'Flagship Web App / SaaS',
       metric: 'Live · taxinvoice.trycurtiss.com',
       url: 'https://taxinvoice.trycurtiss.com',
+      allowIframe: true,
       logo: null,
       featured: true,
       shortDesc: 'Instant browser-based Sri Lankan tax invoice generator with automatic VAT/tax calculation and print-ready PDF output.',
@@ -58,7 +118,14 @@
         'Saved business & customer profiles for repeat billing',
         'Zero installation required — live at taxinvoice.trycurtiss.com'
       ],
-      miniPreview: '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #262626;padding-bottom:0.35rem;margin-bottom:0.35rem;font-weight:700;"><span>TAX INVOICE #0148</span><span>LKR 171,100</span></div><div style="display:flex;justify-content:space-between;color:#a3a3a3;"><span>VAT (18%)</span><span>LKR 26,100</span></div>'
+      miniPreview: '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #262626;padding-bottom:0.35rem;margin-bottom:0.35rem;font-weight:700;"><span>TAX INVOICE #0148</span><span>LKR 171,100</span></div><div style="display:flex;justify-content:space-between;color:#a3a3a3;"><span>VAT (18%)</span><span>LKR 26,100</span></div>',
+      businessProfile: {
+        name: 'CurtissTax',
+        industry: 'Tax & Invoicing SaaS',
+        location: 'Islandwide, Sri Lanka',
+        about: 'CurtissTax helps Sri Lankan businesses, freelancers, and VAT-registered companies issue clean, compliant tax invoices in seconds without manual spreadsheet formatting.',
+        services: ['VAT & SSCL Invoicing', 'Print-Ready PDF Export', 'Business Profile Presets', 'Instant Browser Access']
+      }
     },
     {
       slug: 'kandy-kids-pos',
@@ -77,7 +144,14 @@
         'Real-time inventory sync with Kandy Kids E-Commerce',
         'Daily cashier shift closings, returns, and profit reports'
       ],
-      miniPreview: '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.3rem;margin-bottom:0.35rem;"><div style="background:#fff;border:1px solid #e5e5e5;padding:0.25rem;font-weight:700;">Kids Tee · 1,850</div><div style="background:#fff;border:1px solid #e5e5e5;padding:0.25rem;font-weight:700;">Baby Set · 2,400</div></div><div style="display:flex;justify-content:space-between;font-weight:800;border-top:1px solid #d4d4d4;padding-top:0.25rem;"><span>80mm Thermal Ready</span><span>SYNCED</span></div>'
+      miniPreview: '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.3rem;margin-bottom:0.35rem;"><div style="background:#fff;border:1px solid #e5e5e5;padding:0.25rem;font-weight:700;">Kids Tee · 1,850</div><div style="background:#fff;border:1px solid #e5e5e5;padding:0.25rem;font-weight:700;">Baby Set · 2,400</div></div><div style="display:flex;justify-content:space-between;font-weight:800;border-top:1px solid #d4d4d4;padding-top:0.25rem;"><span>80mm Thermal Ready</span><span>SYNCED</span></div>',
+      businessProfile: {
+        name: 'Kandy Kids',
+        industry: 'Kids Apparel, Toys & Baby Care',
+        location: 'Kandy, Sri Lanka',
+        about: 'Kandy Kids is a popular family retail destination offering quality kids clothing, newborn essentials, school gear, and toys in Kandy and islandwide.',
+        services: ['Kids Clothing', 'Baby Care Essentials', 'School Bags & Gear', 'In-Store & Online Shopping']
+      }
     },
     {
       slug: 'kandy-kids-ecommerce',
@@ -96,7 +170,14 @@
         'Cash on Delivery (COD), bank transfer & WhatsApp order support',
         'Automated order status tracking & invoice generation'
       ],
-      miniPreview: '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.25rem;margin-bottom:0.35rem;"><div style="background:#fff;border:1px solid #e5e5e5;padding:0.25rem;text-align:center;">Apparel</div><div style="background:#fff;border:1px solid #e5e5e5;padding:0.25rem;text-align:center;">Toys</div><div style="background:#fff;border:1px solid #e5e5e5;padding:0.25rem;text-align:center;">Gear</div></div><div style="display:flex;justify-content:space-between;font-weight:700;"><span>Cart &amp; Checkout</span><span>LIVE STOCK</span></div>'
+      miniPreview: '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.25rem;margin-bottom:0.35rem;"><div style="background:#fff;border:1px solid #e5e5e5;padding:0.25rem;text-align:center;">Apparel</div><div style="background:#fff;border:1px solid #e5e5e5;padding:0.25rem;text-align:center;">Toys</div><div style="background:#fff;border:1px solid #e5e5e5;padding:0.25rem;text-align:center;">Gear</div></div><div style="display:flex;justify-content:space-between;font-weight:700;"><span>Cart &amp; Checkout</span><span>LIVE STOCK</span></div>',
+      businessProfile: {
+        name: 'Kandy Kids',
+        industry: 'Kids Apparel & E-Commerce',
+        location: 'Kandy & Islandwide Delivery',
+        about: 'Kandy Kids brings trusted children’s fashion, baby care products, and toys online with real-time stock accuracy and islandwide delivery across Sri Lanka.',
+        services: ['Online Kids Store', 'Islandwide COD Delivery', 'Baby & Toddler Apparel', 'Toys & Nursery Gear']
+      }
     },
     {
       slug: 'dma-pos',
@@ -115,7 +196,14 @@
         'Automated low-stock alerts and supplier reorder lists',
         'Daily net profit, tax, and cashier shift summaries'
       ],
-      miniPreview: '<div style="display:flex;justify-content:space-between;background:#fff;border:1px solid #e5e5e5;padding:0.25rem;margin-bottom:0.3rem;font-weight:700;"><span>Bill #DMA-0892</span><span>Cash / Card</span></div><div style="display:flex;justify-content:space-between;font-weight:800;"><span>Low-Stock Alerts</span><span>ON</span></div>'
+      miniPreview: '<div style="display:flex;justify-content:space-between;background:#fff;border:1px solid #e5e5e5;padding:0.25rem;margin-bottom:0.3rem;font-weight:700;"><span>Bill #DMA-0892</span><span>Cash / Card</span></div><div style="display:flex;justify-content:space-between;font-weight:800;"><span>Low-Stock Alerts</span><span>ON</span></div>',
+      businessProfile: {
+        name: 'DMA Auto',
+        industry: 'Automotive & Retail',
+        location: 'Sri Lanka',
+        about: 'DMA Auto serves vehicle owners and workshops with fast counter service, spare parts availability, and transparent customer billing.',
+        services: ['Auto Parts & Accessories', 'Fast Counter Billing', 'Customer Credit Accounts', 'Stock Tracking']
+      }
     },
     {
       slug: 'falcon-stationery-erp',
@@ -134,7 +222,14 @@
         'Real-time stock valuation across warehouses and counters',
         'Seamless integration with Falcon POS terminals'
       ],
-      miniPreview: '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #d4d4d4;padding-bottom:0.25rem;margin-bottom:0.25rem;font-weight:700;"><span>GRN #402 · Suppliers</span><span>+1,200 SKUs</span></div><div style="display:flex;justify-content:space-between;color:#525252;"><span>Wholesale Credit</span><span>A/R &amp; Stock Sync</span></div>'
+      miniPreview: '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #d4d4d4;padding-bottom:0.25rem;margin-bottom:0.25rem;font-weight:700;"><span>GRN #402 · Suppliers</span><span>+1,200 SKUs</span></div><div style="display:flex;justify-content:space-between;color:#525252;"><span>Wholesale Credit</span><span>A/R &amp; Stock Sync</span></div>',
+      businessProfile: {
+        name: 'Falcon Stationery (Pvt) Ltd',
+        industry: 'Wholesale & Retail Stationery',
+        location: 'Sri Lanka',
+        about: 'Falcon Stationery supplies schools, offices, and bookshops with thousands of stationery, paper, and office supply products at wholesale and retail scale.',
+        services: ['Wholesale Stationery', 'Office & School Supplies', 'Bulk B2B Orders', 'Multi-Tier Pricing']
+      }
     },
     {
       slug: 'agri-co-op',
@@ -153,7 +248,14 @@
         'Daily collection, payout, and loan/credit tracking',
         'Role-based access for clerks, managers, and auditors'
       ],
-      miniPreview: '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #d4d4d4;padding-bottom:0.25rem;margin-bottom:0.25rem;font-weight:700;"><span>Member #M-1048</span><span>Active Ledger</span></div><div style="display:flex;justify-content:space-between;color:#525252;"><span>Collection &amp; Inputs</span><span>Audit Ready</span></div>'
+      miniPreview: '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #d4d4d4;padding-bottom:0.25rem;margin-bottom:0.25rem;font-weight:700;"><span>Member #M-1048</span><span>Active Ledger</span></div><div style="display:flex;justify-content:space-between;color:#525252;"><span>Collection &amp; Inputs</span><span>Audit Ready</span></div>',
+      businessProfile: {
+        name: 'Agri Pro / Agri Co-Op',
+        industry: 'Agricultural Co-Operative',
+        location: 'Sri Lanka',
+        about: 'Supporting local farmers and agricultural communities with organized input supply, harvest collection, member savings/credit ledgers, and transparent governance.',
+        services: ['Member Accounts', 'Fertilizer & Seed Supply', 'Harvest Collection', 'Co-Op Financial Ledgers']
+      }
     },
     {
       slug: 'falcon-pos',
@@ -172,7 +274,14 @@
         'Thermal receipt & tax invoice printing',
         'Live stock & sales sync with Falcon Stationery ERP'
       ],
-      miniPreview: '<div style="display:flex;justify-content:space-between;background:#fff;border:1px solid #e5e5e5;padding:0.25rem;margin-bottom:0.3rem;font-weight:700;"><span>Scan: 890123456</span><span>A4 Book × 10</span></div><div style="display:flex;justify-content:space-between;font-weight:800;"><span>Retail &amp; Wholesale</span><span>LKR 4,500</span></div>'
+      miniPreview: '<div style="display:flex;justify-content:space-between;background:#fff;border:1px solid #e5e5e5;padding:0.25rem;margin-bottom:0.3rem;font-weight:700;"><span>Scan: 890123456</span><span>A4 Book × 10</span></div><div style="display:flex;justify-content:space-between;font-weight:800;"><span>Retail &amp; Wholesale</span><span>LKR 4,500</span></div>',
+      businessProfile: {
+        name: 'Falcon Stationery (Pvt) Ltd',
+        industry: 'Stationery Retail & Wholesale',
+        location: 'Sri Lanka',
+        about: 'Falcon Stationery delivers rapid counter service for retail shoppers and bulk stationery buyers backed by real-time ERP inventory.',
+        services: ['Fast Counter Checkout', 'School & Office Supplies', 'Bulk Stationery Billing', 'ERP Stock Sync']
+      }
     },
     {
       slug: 'queen-nails-by-dil',
@@ -191,7 +300,14 @@
         'Digital booking passes & instant appointment flow',
         'Local SEO optimization & client review showcase'
       ],
-      miniPreview: '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #d4d4d4;padding-bottom:0.25rem;margin-bottom:0.25rem;font-weight:700;"><span>queennails.lk</span><span>Kurunegala</span></div><div style="display:flex;justify-content:space-between;color:#525252;"><span>Digital Booking Pass</span><span>Gallery &amp; SEO</span></div>'
+      miniPreview: '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #d4d4d4;padding-bottom:0.25rem;margin-bottom:0.25rem;font-weight:700;"><span>queennails.lk</span><span>Kurunegala</span></div><div style="display:flex;justify-content:space-between;color:#525252;"><span>Digital Booking Pass</span><span>Gallery &amp; SEO</span></div>',
+      businessProfile: {
+        name: 'Queen Nails by Dil',
+        industry: 'Luxury Nail Salon & Beauty Studio',
+        location: 'Kurunegala, Sri Lanka',
+        about: 'Queen Nails by Dil is a premier luxury nail studio in Kurunegala known for bespoke nail art, gel extensions, bridal nail styling, and hygienic salon care with instant digital booking passes.',
+        services: ['Gel Manicures & Pedicures', 'Acrylic & Polygel Extensions', 'Bridal & Custom Nail Art', 'Digital Booking Passes']
+      }
     },
     {
       slug: 'nail-lounge-kurunegala',
@@ -210,7 +326,14 @@
         'One-tap WhatsApp booking confirmation',
         'Fast mobile load speed for Instagram & TikTok traffic'
       ],
-      miniPreview: '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #d4d4d4;padding-bottom:0.25rem;margin-bottom:0.25rem;font-weight:700;"><span>naillounge.lk</span><span>20/50 Loyalty Club</span></div><div style="display:flex;justify-content:space-between;color:#525252;"><span>Service Menus</span><span>WhatsApp Booking</span></div>'
+      miniPreview: '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #d4d4d4;padding-bottom:0.25rem;margin-bottom:0.25rem;font-weight:700;"><span>naillounge.lk</span><span>20/50 Loyalty Club</span></div><div style="display:flex;justify-content:space-between;color:#525252;"><span>Service Menus</span><span>WhatsApp Booking</span></div>',
+      businessProfile: {
+        name: 'Nail Lounge Kurunegala',
+        industry: 'Editorial Nail Studio & Beauty',
+        location: 'Kurunegala, Sri Lanka',
+        about: 'Nail Lounge Kurunegala offers modern nail care, signature treatments, and an exclusive 20/50 Loyalty Club rewarding repeat clients with seamless WhatsApp appointment booking.',
+        services: ['Signature Nail Care', '20/50 Loyalty Club', 'Custom Nail Extensions', 'WhatsApp Appointments']
+      }
     },
     {
       slug: 'new-ms-tyre-traders',
@@ -229,7 +352,14 @@
         'Fleet dispatch sheets and sales route beat management',
         'Automated WhatsApp alerts for invoices & due payments'
       ],
-      miniPreview: '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #d4d4d4;padding-bottom:0.25rem;margin-bottom:0.25rem;font-weight:700;"><span>AI OCR · Credit Control</span><span>Multi-Branch</span></div><div style="display:flex;justify-content:space-between;color:#525252;"><span>Fleet Dispatch &amp; Cheques</span><span>WhatsApp Alerts</span></div>'
+      miniPreview: '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #d4d4d4;padding-bottom:0.25rem;margin-bottom:0.25rem;font-weight:700;"><span>AI OCR · Credit Control</span><span>Multi-Branch</span></div><div style="display:flex;justify-content:space-between;color:#525252;"><span>Fleet Dispatch &amp; Cheques</span><span>WhatsApp Alerts</span></div>',
+      businessProfile: {
+        name: 'New M.S Tyre Traders',
+        industry: 'Multi-Branch Tyre Distribution',
+        location: 'Sri Lanka',
+        about: 'New M.S Tyre Traders is a multi-branch tyre distributor managing wholesale dealer networks, fleet dispatches, credit accounts, and route-based deliveries.',
+        services: ['Wholesale Tyre Distribution', 'Multi-Branch Supply', 'Dealer Credit & Cheques', 'Fleet Route Dispatch']
+      }
     },
     {
       slug: 'museum-academy',
@@ -248,7 +378,14 @@
         'Digital attendance tracking & exam marks management',
         'Student performance analytics and progress reporting'
       ],
-      miniPreview: '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #d4d4d4;padding-bottom:0.25rem;margin-bottom:0.25rem;font-weight:700;"><span>museummaho.com</span><span>4 Role Dashboards</span></div><div style="display:flex;justify-content:space-between;color:#525252;"><span>Timetables &amp; Attendance</span><span>Marks Analytics</span></div>'
+      miniPreview: '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #d4d4d4;padding-bottom:0.25rem;margin-bottom:0.25rem;font-weight:700;"><span>museummaho.com</span><span>4 Role Dashboards</span></div><div style="display:flex;justify-content:space-between;color:#525252;"><span>Timetables &amp; Attendance</span><span>Marks Analytics</span></div>',
+      businessProfile: {
+        name: 'Museum Academy',
+        industry: 'Higher Education & Tuition Academy',
+        location: 'Maho, Sri Lanka',
+        about: 'Museum Academy in Maho connects students, parents, and expert tutors through structured weekly timetables, live attendance tracking, exam analytics, and dedicated learning portals.',
+        services: ['Weekly Class Timetables', 'Expert Tutor Directory', 'Student & Parent Portals', 'Attendance & Exam Analytics']
+      }
     },
     {
       slug: 'gempire',
@@ -267,7 +404,14 @@
         'Direct collector inquiry & private viewing flows',
         'Integrated editorial gemology journal'
       ],
-      miniPreview: '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #d4d4d4;padding-bottom:0.25rem;margin-bottom:0.25rem;font-weight:700;"><span>gempire.lk</span><span>GIA / GRS / CGL</span></div><div style="display:flex;justify-content:space-between;color:#525252;"><span>Ceylon Sapphires Vault</span><span>Gemology Journal</span></div>'
+      miniPreview: '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #d4d4d4;padding-bottom:0.25rem;margin-bottom:0.25rem;font-weight:700;"><span>gempire.lk</span><span>GIA / GRS / CGL</span></div><div style="display:flex;justify-content:space-between;color:#525252;"><span>Ceylon Sapphires Vault</span><span>Gemology Journal</span></div>',
+      businessProfile: {
+        name: 'Gempire',
+        industry: 'Certified Luxury Gemstones',
+        location: 'Sri Lanka & International',
+        about: 'Gempire curates rare, unheated Ceylon sapphires and rubies accompanied by GIA, GRS, and CGL certification, offering collectors a trusted digital vault and gemology journal.',
+        services: ['Unheated Ceylon Sapphires', 'Certified Rubies', 'GIA / GRS / CGL Reports', 'Private Collector Inquiries']
+      }
     }
   ];
 

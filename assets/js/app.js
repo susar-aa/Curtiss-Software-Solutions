@@ -49,6 +49,65 @@
   const DEVELOPERS = DATA.DEVELOPERS || {};
   const PARTNERS = DATA.PARTNERS || [];
 
+  function scaleWebPreviewIframes(rootEl) {
+    if (!rootEl) return;
+    rootEl.querySelectorAll('.web-preview-iframe').forEach(frame => {
+      const vp = frame.parentElement;
+      if (vp && vp.clientWidth > 0) {
+        const s = vp.clientWidth / 1280;
+        frame.style.transform = `scale(${s.toFixed(4)})`;
+      }
+    });
+  }
+
+  function buildWebPreviewHtml(p) {
+    const domainLabel = p.url ? p.url.replace(/^https?:\/\//, '') : 'kandykids.lk';
+    const viewportHtml = p.allowIframe && p.url
+      ? `<iframe src="${escapeHtml(p.url)}" title="${escapeHtml(p.title)} Homepage Preview" class="web-preview-iframe" loading="lazy" tabindex="-1"></iframe>`
+      : p.url
+      ? `<img src="assets/previews/${escapeHtml(p.slug)}.png" alt="${escapeHtml(p.title)} Homepage Preview" class="web-preview-img" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+         <div style="display:none;padding:1.25rem;height:100%;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#f5f5f5 0%,#e5e5e5 100%);color:#171717;">
+           <div style="display:flex;justify-content:space-between;align-items:center;">
+             <span style="font-size:0.7rem;font-weight:800;text-transform:uppercase;">${escapeHtml(domainLabel)}</span>
+             <span style="font-size:0.65rem;font-weight:700;background:#000;color:#fff;padding:0.15rem 0.45rem;">LIVE SITE</span>
+           </div>
+           <div>
+             <div style="font-size:1.15rem;font-weight:900;line-height:1.15;">${escapeHtml(p.title)}</div>
+             <div style="font-size:0.75rem;color:#525252;margin-top:0.35rem;">${escapeHtml(p.categoryLabel)}</div>
+           </div>
+           <div style="font-size:0.7rem;color:#737373;">Click to view project &amp; open live site ↗</div>
+         </div>`
+      : `<div style="padding:1.25rem;height:100%;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#fff7ed 0%,#ffe4e6 100%);color:#171717;">
+           <div style="display:flex;justify-content:space-between;align-items:center;">
+             <strong style="font-size:0.95rem;">Kandy Kids</strong>
+             <span style="font-size:0.65rem;font-weight:700;background:#000;color:#fff;padding:0.15rem 0.45rem;">POS SYNCED</span>
+           </div>
+           <div>
+             <div style="font-size:1.1rem;font-weight:900;line-height:1.15;">Kids Apparel, Toys &amp; Baby Care</div>
+             <div style="font-size:0.7rem;color:#525252;margin-top:0.35rem;">Live Stock · COD &amp; Online Checkout</div>
+           </div>
+           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.35rem;font-size:0.65rem;font-weight:700;text-align:center;">
+             <div style="background:#fff;padding:0.35rem;border:1px solid #fed7aa;">Apparel</div>
+             <div style="background:#fff;padding:0.35rem;border:1px solid #fecdd3;">Toys</div>
+             <div style="background:#fff;padding:0.35rem;border:1px solid #fde68a;">Baby Care</div>
+           </div>
+         </div>`;
+
+    return `
+      <div class="web-preview-shell">
+        <div class="web-preview-bar">
+          <div class="preview-dots" style="margin:0;">
+            <span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span>
+          </div>
+          <span class="mono-num">${escapeHtml(domainLabel)}</span>
+        </div>
+        <div class="web-preview-viewport">
+          ${viewportHtml}
+        </div>
+      </div>
+    `;
+  }
+
   function buildProjectCardHtml(p) {
     const dev = DEVELOPERS[p.developerId] || { name: 'Curtiss', id: p.developerId };
     const isDark = Boolean(p.featured);
@@ -61,6 +120,10 @@
       ? `<img src="${escapeHtml(p.logo)}" alt="${escapeHtml(p.title)} logo" class="project-logo-badge" loading="lazy">`
       : `<span class="mono-num" style="font-size:0.7rem;font-weight:700;${metricStyle}">${escapeHtml(p.metric)}</span>`;
 
+    const previewHtml = p.filterGroup === 'web'
+      ? buildWebPreviewHtml(p)
+      : '';
+
     return `
       <a href="project.html?slug=${encodeURIComponent(p.slug)}" class="${cardCls}">
         <div>
@@ -70,12 +133,7 @@
           </div>
           <h3 style="font-size:1.25rem;font-weight:800;letter-spacing:-0.02em;margin:1rem 0 0;">${escapeHtml(p.title)}</h3>
           <p style="margin-top:0.5rem;font-size:0.875rem;line-height:1.55;${textStyle}">${escapeHtml(p.shortDesc)}</p>
-          <div class="preview-frame mono-num">
-            <div class="preview-dots">
-              <span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span>
-            </div>
-            ${p.miniPreview}
-          </div>
+          ${previewHtml}
         </div>
         <div class="card-footer-link" style="${borderStyle}">
           <span>View Project Details →</span>
@@ -90,12 +148,16 @@
 
   function renderPortfolio(filter) {
     if (!portfolioGrid) return;
-    const items = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.filterGroup === filter);
+    const items = (filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.filterGroup === filter))
+      .slice()
+      .sort((a, b) => a.title.localeCompare(b.title));
     portfolioGrid.innerHTML = items.map(buildProjectCardHtml).join('');
+    scaleWebPreviewIframes(portfolioGrid);
   }
 
   if (portfolioGrid && portfolioFilters) {
     renderPortfolio('all');
+    window.addEventListener('resize', () => scaleWebPreviewIframes(portfolioGrid), { passive: true });
     portfolioFilters.addEventListener('click', function (e) {
       const btn = e.target.closest('.filter-btn');
       if (!btn) return;
@@ -105,14 +167,123 @@
     });
   }
 
-  // ---- Partners Strip (index.html) ----
+  // ---- Dynamic Project Grids on Websites & POS Pages ----
+  const websitesShowcaseGrid = document.getElementById('websitesShowcaseGrid');
+  if (websitesShowcaseGrid && PROJECTS.length) {
+    const webProjects = PROJECTS
+      .filter(p => p.filterGroup === 'web')
+      .sort((a, b) => a.title.localeCompare(b.title));
+
+    websitesShowcaseGrid.innerHTML = webProjects.map(buildProjectCardHtml).join('');
+    scaleWebPreviewIframes(websitesShowcaseGrid);
+    window.addEventListener('resize', () => scaleWebPreviewIframes(websitesShowcaseGrid), { passive: true });
+  }
+
+  const posProjectsGrid = document.getElementById('posProjectsGrid');
+  if (posProjectsGrid && PROJECTS.length) {
+    const posProjects = PROJECTS
+      .filter(p => p.filterGroup === 'pos')
+      .sort((a, b) => a.title.localeCompare(b.title));
+    posProjectsGrid.innerHTML = posProjects.map(buildProjectCardHtml).join('');
+  }
+
+  // ---- Partners Marquee (index.html) & Partners Page (partners.html) ----
+  const partnersMarquee = document.getElementById('partnersMarquee');
   const partnersGrid = document.getElementById('partnersGrid');
-  if (partnersGrid && PARTNERS.length) {
-    partnersGrid.innerHTML = PARTNERS.map(partner => `
-      <div class="partner-logo-card" title="${escapeHtml(partner.name)}">
-        <img src="${escapeHtml(partner.logo)}" alt="${escapeHtml(partner.name)}" loading="lazy">
-      </div>
-    `).join('');
+  if (partnersMarquee && partnersGrid && PARTNERS.length) {
+    const doubled = [...PARTNERS, ...PARTNERS];
+    partnersGrid.innerHTML = doubled.map(partner => {
+      const inner = `<img src="${escapeHtml(partner.logo)}" alt="${escapeHtml(partner.name)}" draggable="false" loading="lazy">`;
+      return partner.projectSlug
+        ? `<a href="project.html?slug=${encodeURIComponent(partner.projectSlug)}" class="partner-logo-card" title="${escapeHtml(partner.name)}" draggable="false">${inner}</a>`
+        : `<a href="partners.html" class="partner-logo-card" title="${escapeHtml(partner.name)}" draggable="false">${inner}</a>`;
+    }).join('');
+
+    let isPaused = false;
+    let isDragging = false;
+    let startX = 0;
+    let scrollStart = 0;
+    let didDrag = false;
+    let floatScroll = 0;
+
+    partnersMarquee.addEventListener('mouseenter', () => { isPaused = true; });
+    partnersMarquee.addEventListener('mouseleave', () => {
+      isPaused = false;
+      isDragging = false;
+      partnersMarquee.classList.remove('is-dragging');
+    });
+
+    partnersMarquee.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      didDrag = false;
+      startX = e.clientX;
+      scrollStart = partnersMarquee.scrollLeft;
+      partnersMarquee.classList.add('is-dragging');
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 4) didDrag = true;
+      partnersMarquee.scrollLeft = scrollStart - dx;
+      floatScroll = partnersMarquee.scrollLeft;
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      partnersMarquee.classList.remove('is-dragging');
+    });
+
+    partnersGrid.addEventListener('click', (e) => {
+      if (didDrag) {
+        e.preventDefault();
+        didDrag = false;
+      }
+    });
+
+    function tickPartnersMarquee() {
+      const half = partnersGrid.scrollWidth / 2;
+      if (!isPaused && !isDragging && half > 0) {
+        floatScroll += 0.65;
+        if (floatScroll >= half) {
+          floatScroll -= half;
+        }
+        partnersMarquee.scrollLeft = floatScroll;
+      } else {
+        floatScroll = partnersMarquee.scrollLeft;
+      }
+      requestAnimationFrame(tickPartnersMarquee);
+    }
+    requestAnimationFrame(tickPartnersMarquee);
+  }
+
+  const partnersPageGrid = document.getElementById('partnersPageGrid');
+  if (partnersPageGrid && PARTNERS.length) {
+    partnersPageGrid.innerHTML = PARTNERS.map(partner => {
+      const footerLink = partner.projectSlug
+        ? `<a href="project.html?slug=${encodeURIComponent(partner.projectSlug)}">View Project Details →</a>`
+        : `<a href="https://wa.me/94707082300?text=${encodeURIComponent('Hi Curtiss, I saw ' + partner.name + ' on your partners page and want a similar solution.')}" target="_blank" rel="noopener noreferrer">Discuss Similar Build ↗</a>`;
+
+      return `
+        <article class="card card-lift">
+          <div>
+            <div style="height:84px;display:flex;align-items:center;margin-bottom:1.25rem;">
+              <img src="${escapeHtml(partner.logo)}" alt="${escapeHtml(partner.name)}" style="max-height:72px;max-width:170px;object-fit:contain;">
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+              <span class="card-tag">${escapeHtml(partner.industry)}</span>
+              <span style="font-size:0.75rem;color:var(--subtle);font-weight:600;">${escapeHtml(partner.location)}</span>
+            </div>
+            <h2 style="font-size:1.25rem;font-weight:800;margin:0;">${escapeHtml(partner.name)}</h2>
+            <p style="margin-top:0.5rem;font-size:0.875rem;color:var(--muted);line-height:1.6;">${escapeHtml(partner.summary)}</p>
+          </div>
+          <div class="card-footer-link">
+            ${footerLink}
+          </div>
+        </article>
+      `;
+    }).join('');
   }
 
   // ---- Project Detail Page (project.html) ----
@@ -133,6 +304,79 @@
     const logoHeaderHtml = p.logo
       ? `<div style="margin-bottom:1.5rem;"><img src="${escapeHtml(p.logo)}" alt="${escapeHtml(p.title)}" style="max-height:64px;max-width:200px;object-fit:contain;"></div>`
       : '';
+
+    const webPreviewTrackHtml = p.filterGroup === 'web' ? `
+      <div id="webProjectScrollTrack" class="pos-scroll-track" data-web-src="${escapeHtml(p.allowIframe && p.url ? p.url : '')}">
+        <section class="pos-inline-section bg-surface">
+          <div id="webProjectInner" class="container" style="max-width:96rem;width:100%;">
+            <div id="webProjectContainer" class="pos-inline-frame-box">
+              ${p.allowIframe && p.url
+                ? `<iframe id="webProjectFrame" title="${escapeHtml(p.title)} Live Website" class="pos-stage-frame" style="display:block;"></iframe>`
+                : p.url
+                ? `<img src="assets/previews/${escapeHtml(p.slug)}.png" alt="${escapeHtml(p.title)} Live Preview" class="web-preview-img" style="width:100%;height:100%;object-fit:cover;object-position:top center;">`
+                : `<div style="padding:3rem;height:100%;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#fff7ed 0%,#ffe4e6 100%);color:#171717;">
+                     <div style="display:flex;justify-content:space-between;align-items:center;">
+                       <strong style="font-size:1.5rem;">Kandy Kids E-Commerce</strong>
+                       <span style="font-size:0.75rem;font-weight:800;background:#000;color:#fff;padding:0.3rem 0.75rem;">POS INVENTORY SYNCED</span>
+                     </div>
+                     <div>
+                       <div style="font-size:clamp(1.75rem,3vw,2.75rem);font-weight:900;line-height:1.1;">Kids Apparel, Toys &amp; Baby Care</div>
+                       <p style="font-size:1rem;color:#525252;margin-top:0.75rem;max-width:36rem;">Mobile-first online shopping experience synced directly with Kandy Kids POS counters.</p>
+                     </div>
+                     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;font-size:0.875rem;font-weight:800;text-align:center;">
+                       <div style="background:#fff;padding:1rem;border:1px solid #fed7aa;">Apparel</div>
+                       <div style="background:#fff;padding:1rem;border:1px solid #fecdd3;">Toys</div>
+                       <div style="background:#fff;padding:1rem;border:1px solid #fde68a;">Baby Care</div>
+                     </div>
+                   </div>`
+              }
+            </div>
+          </div>
+        </section>
+      </div>
+    ` : '';
+
+    const biz = p.businessProfile || {
+      name: p.title,
+      industry: p.categoryLabel,
+      location: 'Sri Lanka',
+      about: p.overview,
+      services: p.highlights
+    };
+    const bizLogoHtml = p.logo
+      ? `<img src="${escapeHtml(p.logo)}" alt="${escapeHtml(biz.name)} Logo" style="max-height:76px;max-width:190px;object-fit:contain;">`
+      : `<div class="dev-avatar" style="width:68px;height:68px;font-size:1.35rem;">${escapeHtml(biz.name.slice(0, 2).toUpperCase())}</div>`;
+
+    const businessSpotlightHtml = `
+      <section class="section-pad">
+        <div class="container">
+          <div class="card card-featured" style="padding:2.25rem;">
+            <div class="grid-12" style="align-items:center;gap:2rem;">
+              <div class="col-span-8">
+                <div style="display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;margin-bottom:1.25rem;">
+                  ${bizLogoHtml}
+                  <div>
+                    <p class="eyebrow" style="margin-bottom:0.25rem;">Featured Client Business · ${escapeHtml(biz.industry)}</p>
+                    <h2 class="heading-tight" style="font-size:clamp(1.6rem,3vw,2.25rem);margin:0;">${escapeHtml(biz.name)}</h2>
+                    <div style="font-size:0.8125rem;color:var(--subtle);font-weight:600;margin-top:0.25rem;">${escapeHtml(biz.location)}</div>
+                  </div>
+                </div>
+                <p style="font-size:0.9375rem;color:var(--muted);line-height:1.65;margin:0 0 1.25rem;">${escapeHtml(biz.about)}</p>
+                <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                  ${(biz.services || []).map(s => `<span class="card-tag">${escapeHtml(s)}</span>`).join('')}
+                </div>
+              </div>
+              <div class="col-span-4" style="display:flex;flex-direction:column;gap:0.75rem;align-items:stretch;">
+                ${p.url ? `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Visit ${escapeHtml(biz.name)} ↗</a>` : ''}
+                <a href="https://wa.me/94707082300?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                  Build Similar for Your Business ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
 
     projectDetailRoot.innerHTML = `
       <section class="hero-pad">
@@ -175,6 +419,10 @@
         </div>
       </section>
 
+      ${webPreviewTrackHtml}
+
+      ${businessSpotlightHtml}
+
       <section class="section-pad bg-surface" style="border-bottom:0;">
         <div class="container">
           <div class="card card-featured" style="padding:2.25rem;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
@@ -202,7 +450,9 @@
     const pathMatch = window.location.pathname.match(/\/developers\/([a-zA-Z0-9-]+)/);
     const devId = params.get('id') || (pathMatch ? pathMatch[1] : '') || 'susara-senarathne';
     const dev = DEVELOPERS[devId] || DEVELOPERS['susara-senarathne'];
-    const devProjects = PROJECTS.filter(p => p.developerId === dev.id);
+    const devProjects = PROJECTS
+      .filter(p => p.developerId === dev.id)
+      .sort((a, b) => a.title.localeCompare(b.title));
 
     document.title = `${dev.name} — Developer Profile | Curtiss.`;
 
@@ -223,14 +473,22 @@
               <div style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:0.5rem;">
                 ${dev.skills.map(s => `<span class="card-tag">${escapeHtml(s)}</span>`).join('')}
               </div>
-              <div class="hero-actions" style="margin-top:2rem;">
-                ${dev.socials.map((s, idx) => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="btn ${idx === 0 ? 'btn-primary' : 'btn-outline'}">${escapeHtml(s.label)}</a>`).join('')}
+              <div class="hero-actions" style="margin-top:2rem;gap:0.65rem;">
+                ${dev.socials.map((s, idx) => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm ${idx === 0 || s.primary ? 'btn-primary' : 'btn-outline'}">${escapeHtml(s.label)}</a>`).join('')}
               </div>
             </div>
             <div class="col-span-4 hero-aside">
-              <div class="eyebrow" style="margin-bottom:0.5rem;">Location</div>
-              <div style="font-weight:700;margin-bottom:1.5rem;">${escapeHtml(dev.location)}</div>
-              <div style="padding-top:1.5rem;border-top:1px solid var(--line);">
+              <div class="eyebrow" style="margin-bottom:0.4rem;">Location</div>
+              <div style="font-weight:700;margin-bottom:1.25rem;">${escapeHtml(dev.location)}</div>
+              ${dev.birthday ? `<div class="eyebrow" style="margin-bottom:0.4rem;">Birthday</div><div class="mono-num" style="font-weight:700;margin-bottom:1.25rem;">${escapeHtml(dev.birthday)}</div>` : ''}
+              ${(dev.whatsappDisplay || dev.email) ? `
+                <div class="eyebrow" style="margin-bottom:0.4rem;">Direct Contact</div>
+                <div style="display:flex;flex-direction:column;gap:0.35rem;font-weight:700;margin-bottom:1.25rem;">
+                  ${dev.whatsappDisplay ? `<a href="${escapeHtml(dev.whatsappUrl || '#')}" target="_blank" rel="noopener noreferrer" class="underline-link mono-num">${escapeHtml(dev.whatsappDisplay)} (WhatsApp)</a>` : ''}
+                  ${dev.email ? `<a href="mailto:${escapeHtml(dev.email)}" class="underline-link">${escapeHtml(dev.email)}</a>` : ''}
+                </div>
+              ` : ''}
+              <div style="padding-top:1.25rem;border-top:1px solid var(--line);">
                 <div class="mono-num" style="font-size:2.5rem;font-weight:900;letter-spacing:-0.03em;">${devProjects.length}</div>
                 <div style="font-size:0.75rem;color:var(--subtle);margin-top:0.25rem;">Published portfolio projects</div>
               </div>
@@ -243,7 +501,7 @@
         <div class="container">
           <p class="eyebrow">Portfolio</p>
           <h2 class="heading-tight section-title" style="margin-bottom:2rem;">Projects by ${escapeHtml(dev.name)}</h2>
-          <div class="grid-3">
+          <div class="portfolio-masonry">
             ${devProjects.map(buildProjectCardHtml).join('')}
           </div>
         </div>
@@ -450,7 +708,8 @@
   }
   renderHeaderAuth();
 
-  // ---- Inline POS & Admin Dashboard Experiences (pos.html) ----
+  // ---- Inline POS, Admin & Website Live Experiences (pos.html & project.html) ----
+  const webProjectTrackEl = document.getElementById('webProjectScrollTrack');
   const showcaseConfigs = [
     {
       trackId: 'posScrollTrack',
@@ -460,7 +719,8 @@
       gisId: 'gisButtonContainer',
       noticeId: 'gisNotice',
       frameId: 'stagePosFrame',
-      src: 'demo-pos/pos.php'
+      src: 'demo-pos/pos.php',
+      requireAuth: true
     },
     {
       trackId: 'adminScrollTrack',
@@ -470,9 +730,24 @@
       gisId: 'adminGisButtonContainer',
       noticeId: null,
       frameId: 'stageAdminFrame',
-      src: 'demo-pos/dashboard.php'
+      src: 'demo-pos/dashboard.php',
+      requireAuth: true
     }
   ];
+
+  if (webProjectTrackEl) {
+    showcaseConfigs.push({
+      trackId: 'webProjectScrollTrack',
+      innerId: 'webProjectInner',
+      containerId: 'webProjectContainer',
+      gateId: null,
+      gisId: null,
+      noticeId: null,
+      frameId: 'webProjectFrame',
+      src: webProjectTrackEl.getAttribute('data-web-src') || '',
+      requireAuth: false
+    });
+  }
 
   const activeTracks = showcaseConfigs
     .map(cfg => ({
@@ -480,10 +755,10 @@
       track: document.getElementById(cfg.trackId),
       inner: document.getElementById(cfg.innerId),
       container: document.getElementById(cfg.containerId),
-      gate: document.getElementById(cfg.gateId),
-      gis: document.getElementById(cfg.gisId),
+      gate: cfg.gateId ? document.getElementById(cfg.gateId) : null,
+      gis: cfg.gisId ? document.getElementById(cfg.gisId) : null,
       notice: cfg.noticeId ? document.getElementById(cfg.noticeId) : null,
-      frame: document.getElementById(cfg.frameId),
+      frame: cfg.frameId ? document.getElementById(cfg.frameId) : null,
       currentE: 0,
       targetE: 0
     }))
@@ -496,23 +771,35 @@
       window.scrollTo(0, 0);
     }
 
+    function canAccessTrack(t) {
+      return !t.requireAuth || Boolean(getDemoUser());
+    }
+
     function loadTrackFrameIfNear(t, trackRect) {
-      if (!getDemoUser() || !t.frame || t.frame.getAttribute('src')) return;
+      if (!canAccessTrack(t) || !t.frame || !t.src || t.frame.getAttribute('src')) return;
       if (trackRect.top < window.innerHeight * 0.85 && trackRect.bottom > 0) {
         t.frame.setAttribute('src', t.src);
       }
     }
 
-    function unlockAllTracks() {
-      if (!getDemoUser()) return;
-      activeTracks.forEach(t => {
-        if (t.gate) t.gate.classList.add('hidden');
-        if (t.frame) {
-          t.frame.style.display = 'block';
-          t.frame.style.opacity = '1';
-          loadTrackFrameIfNear(t, t.track.getBoundingClientRect());
+    function unlockTrack(t) {
+      if (!canAccessTrack(t)) return;
+      if (t.gate) t.gate.classList.add('hidden');
+      if (t.frame) {
+        t.frame.style.display = 'block';
+        t.frame.style.opacity = '1';
+        loadTrackFrameIfNear(t, t.track.getBoundingClientRect());
+        if (!t.container.querySelector('.preview-interact-hint')) {
+          const hint = document.createElement('div');
+          hint.className = 'preview-interact-hint';
+          hint.textContent = 'Click inside preview to interact & scroll';
+          t.container.appendChild(hint);
         }
-      });
+      }
+    }
+
+    function unlockAllTracks() {
+      activeTracks.forEach(unlockTrack);
     }
 
     onAuthUnlockCallbacks.push(unlockAllTracks);
@@ -520,7 +807,7 @@
     // Click inside preview container to enable scrolling/interacting inside the iframe
     activeTracks.forEach(t => {
       t.container.addEventListener('click', () => {
-        if (!getDemoUser()) return;
+        if (!canAccessTrack(t)) return;
         activeTracks.forEach(other => {
           if (other !== t) other.container.classList.remove('is-interactive');
         });
@@ -543,11 +830,14 @@
       }
     });
 
-    if (getDemoUser()) {
-      unlockAllTracks();
-    } else {
-      activeTracks.forEach(t => renderGisButtonInto(t.gis, t.notice));
-    }
+    // Initialize tracks: public tracks unlock immediately; auth-gated tracks check login
+    activeTracks.forEach(t => {
+      if (canAccessTrack(t)) {
+        unlockTrack(t);
+      } else if (t.gis) {
+        renderGisButtonInto(t.gis, t.notice);
+      }
+    });
 
     let animRunning = false;
 
@@ -606,6 +896,8 @@
 
         t.container.style.transform = `scale(${scale.toFixed(4)})`;
         t.container.style.clipPath = `inset(${insetY.toFixed(1)}px ${insetX.toFixed(1)}px ${insetY.toFixed(1)}px ${insetX.toFixed(1)}px)`;
+        t.container.style.setProperty('--clip-x', `${insetX.toFixed(1)}px`);
+        t.container.style.setProperty('--clip-y', `${insetY.toFixed(1)}px`);
         t.container.style.setProperty('--frame-border-opacity', String(Math.max(0, 1 - e * 1.3)));
       });
 
