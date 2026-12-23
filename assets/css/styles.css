@@ -543,7 +543,7 @@ textarea {
 
 /* Cards */
 .card {
-  border: 1px solid var(--line);
+  border: 1px solid #a3a3a3;
   background: #ffffff;
   padding: 1.75rem;
   display: flex;
@@ -580,7 +580,7 @@ textarea {
   letter-spacing: 0.1em;
   padding: 0.2rem 0.5rem;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid #d4d4d4;
   color: #262626;
 }
 
@@ -593,7 +593,7 @@ textarea {
 .card-footer-link {
   margin-top: 1.75rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid #d4d4d4;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -866,7 +866,7 @@ textarea {
 }
 
 .partner-logo-card {
-  border: 1px solid var(--line);
+  border: 1px solid #a3a3a3;
   background: #ffffff;
   padding: 1rem;
   height: 84px;

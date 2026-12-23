@@ -460,7 +460,7 @@
       gisId: 'gisButtonContainer',
       noticeId: 'gisNotice',
       frameId: 'stagePosFrame',
-      src: '../CurtissPOS%20Demo/POS/pos.php'
+      src: 'demo-pos/pos.php'
     },
     {
       trackId: 'adminScrollTrack',
@@ -470,7 +470,7 @@
       gisId: 'adminGisButtonContainer',
       noticeId: null,
       frameId: 'stageAdminFrame',
-      src: '../CurtissPOS%20Demo/POS/dashboard.php'
+      src: 'demo-pos/dashboard.php'
     }
   ];
 

@@ -1,1 +1,3 @@
 client_secret_*.json
+demo-pos/logs/*.log
+demo-pos/storage/sessions/*
