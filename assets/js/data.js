@@ -26,15 +26,21 @@
     },
     'santech': {
       id: 'santech',
-      name: 'Santech',
-      role: 'Partner Engineering Studio',
-      location: 'Sri Lanka',
-      initials: 'ST',
-      bio: 'Engineering partner focused on luxury brand websites, salon booking systems, multi-branch AI-assisted ERP platforms, educational LMS portals, and high-trust e-commerce experiences.',
+      name: 'Ishanga Mallawaarachchi',
+      brandName: 'Santech',
+      brandUrl: 'https://santechit.net',
+      role: 'Founder & Partner Engineer · Santech',
+      location: 'Kurunegala, Sri Lanka 🇱🇰',
+      email: 'ishangamallawaarachchi@gmail.com',
+      initials: 'IM',
+      bio: 'Founder of Santech, specializing in luxury brand websites, salon booking systems, multi-branch AI-assisted ERP platforms, educational LMS portals, and high-trust e-commerce experiences.',
       skills: ['Luxury E-Commerce', 'Booking Platforms', 'Multi-Branch ERP', 'AI OCR Workflows', 'LMS Portals', 'Local SEO'],
       socials: [
-        { label: 'WhatsApp ↗', url: 'https://wa.me/94707082300?text=Hi%20Curtiss%2C%20I%27d%20like%20to%20discuss%20a%20Santech%20solution.' },
-        { label: 'Email ↗', url: 'mailto:trycurtiss@gmail.com' }
+        { label: 'Santech.net ↗', url: 'https://santechit.net', primary: true },
+        { label: 'Email ↗', url: 'mailto:ishangamallawaarachchi@gmail.com' },
+        { label: 'Instagram ↗', url: 'https://www.instagram.com/itzme.santa_?avpt=MWN4eXpnNGs2YXVjNA==' },
+        { label: 'Facebook ↗', url: 'https://www.facebook.com/share/1W6HMGgCia/?mibextid=wwXIfr' },
+        { label: 'TikTok ↗', url: 'https://www.tiktok.com/@santech_it?_r=1&_t=ZS-9CTSDZ3iwYp' }
       ]
     }
   };

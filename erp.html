@@ -86,37 +86,34 @@
       </div>
     </section>
 
-    <section class="section-pad" style="border-bottom:0;">
+    <section class="section-pad">
       <div class="container">
         <p class="eyebrow">Delivered ERP Platforms</p>
         <h2 class="heading-tight section-title" style="margin-bottom:2.5rem;">Built for complex local operations.</h2>
-        <div class="grid-3">
-          <div class="card card-featured">
-            <div>
-              <span class="card-tag card-tag-dark" style="background:#000;color:#fff;">Wholesale &amp; Stationery</span>
-              <h3 style="font-size:1.35rem;font-weight:800;margin:1rem 0 0.5rem;">Falcon Stationery ERP System</h3>
-              <p style="font-size:0.875rem;color:var(--muted);line-height:1.65;">
-                End-to-end ERP system unifying stock control, supplier purchasing, wholesale billing, reporting, and branch oversight — paired seamlessly with Falcon POS.
-              </p>
-            </div>
+        <div id="erpProjectsGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <section class="section-pad bg-surface" style="border-bottom:0;">
+      <div class="container-narrow">
+        <p class="eyebrow">ERP Questions</p>
+        <h2 class="heading-tight section-title" style="margin-bottom:2rem;">Frequently asked questions.</h2>
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="erp-faq-1">
+            <span>Can we start with inventory and add accounting or HR later?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div id="erp-faq-1" class="faq-panel">
+            Yes. Our ERP architecture is modular, allowing you to roll out Inventory &amp; Purchasing first and activate Accounting, Co-Op Ledgers, or HR &amp; Payroll as your team grows.
           </div>
-          <div class="card card-featured">
-            <div>
-              <span class="card-tag card-tag-dark" style="background:#000;color:#fff;">Agriculture &amp; Co-Operative</span>
-              <h3 style="font-size:1.35rem;font-weight:800;margin:1rem 0 0.5rem;">Agri Co OP System</h3>
-              <p style="font-size:0.875rem;color:var(--muted);line-height:1.65;">
-                Purpose-built management system for agricultural co-operative operations, member records, inventory tracking, transactions, and transparent reporting.
-              </p>
-            </div>
-          </div>
-          <div class="card card-featured">
-            <div>
-              <span class="card-tag card-tag-dark" style="background:#000;color:#fff;">Accounting &amp; Ledgers</span>
-              <h3 style="font-size:1.35rem;font-weight:800;margin:1rem 0 0.5rem;">CurtissBooks</h3>
-              <p style="font-size:0.875rem;color:var(--muted);line-height:1.65;">
-                Dedicated business bookkeeping and double-entry accounting software for ledgers, expenses, invoicing, trial balances, and P&amp;L statements.
-              </p>
-            </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="erp-faq-2">
+            <span>Can the ERP connect with our existing POS counters?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div id="erp-faq-2" class="faq-panel">
+            Yes. As demonstrated with Falcon Stationery ERP and Falcon POS, counter sales deduct warehouse stock and feed directly into financial reporting.
           </div>
         </div>
       </div>
@@ -158,6 +155,7 @@
     </div>
   </footer>
 
+  <script src="assets/js/data.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>

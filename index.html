@@ -59,19 +59,25 @@
 
       <nav aria-label="Primary" class="desktop-nav">
         <a href="index.html" class="nav-link active" aria-current="page">Home</a>
-        <a href="pos.html" class="nav-link">POS Systems</a>
-        <a href="erp.html" class="nav-link">ERP Solutions</a>
-        <a href="websites.html" class="nav-link">Websites</a>
-        <a href="custom-software.html" class="nav-link">Mobile &amp; Custom</a>
-        <a href="curtisstax.html" class="nav-link">
-          <span>CurtissTax</span>
-          <span class="badge-live"><span class="dot-live"></span>Live</span>
-        </a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-link nav-dropdown-trigger" aria-expanded="false">
+            <span>Solutions</span><span aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="pos.html" class="nav-dropdown-item" role="menuitem"><span>POS Systems</span><span>→</span></a>
+            <a href="erp.html" class="nav-dropdown-item" role="menuitem"><span>ERP Solutions</span><span>→</span></a>
+            <a href="websites.html" class="nav-dropdown-item" role="menuitem"><span>Websites &amp; E-Commerce</span><span>→</span></a>
+            <a href="custom-software.html" class="nav-dropdown-item" role="menuitem"><span>Mobile Apps &amp; Custom</span><span>→</span></a>
+            <a href="curtisstax.html" class="nav-dropdown-item" role="menuitem"><span>CurtissTax</span><span class="badge-live"><span class="dot-live"></span>Live</span></a>
+          </div>
+        </div>
+        <a href="#home-work" class="nav-link">Our Work</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
       </nav>
 
-      <a href="https://wa.me/94707082300?text=Hi%20Curtiss%2C%20I%27d%20like%20to%20discuss%20a%20software%20solution%20for%20my%20business."
-         target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm header-cta">
-        <span>WhatsApp Us ↗</span>
+      <a href="contact.html" class="btn btn-primary btn-sm header-cta">
+        <span>Let's Talk ↗</span>
       </a>
 
       <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileMenu">
@@ -95,6 +101,8 @@
           <span>CurtissTax</span>
           <span class="badge-live"><span class="dot-live"></span>Live</span>
         </a>
+        <a href="about.html" class="mobile-drawer-link">About Us</a>
+        <a href="contact.html" class="mobile-drawer-link">Contact</a>
         <a href="https://wa.me/94707082300?text=Hi%20Curtiss%2C%20I%27d%20like%20to%20discuss%20a%20software%20solution%20for%20my%20business."
            target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="margin-top:0.75rem;">
           WhatsApp 070 708 2300 ↗
@@ -111,18 +119,22 @@
         <div class="grid-12" style="align-items:end;">
           <div class="col-span-8">
             <p class="eyebrow">Curtiss Software Solutions · Kurunegala, Sri Lanka</p>
-            <h1 class="display-tight hero-title">
-              Software built<br>for your<br>business.
+            <h1 class="display-tight" style="font-size:clamp(2.5rem,5.4vw,4.85rem);">
+              We Build Software That Moves Your Business Forward.
             </h1>
             <p class="hero-sub">
-              We design and build reliable <strong style="color:#000;">POS systems</strong>, <strong style="color:#000;">ERP platforms</strong>, <strong style="color:#000;">websites</strong>, <strong style="color:#000;">e-commerce stores</strong>, and <strong style="color:#000;">mobile apps</strong> tailored for local businesses across Sri Lanka.
+              From powerful business management systems to modern websites and custom applications, Curtiss transforms the way businesses operate.
             </p>
+            <div style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:0.5rem;">
+              <span class="card-tag">POS Systems</span>
+              <span class="card-tag">ERP Solutions</span>
+              <span class="card-tag">Websites &amp; E-Commerce</span>
+              <span class="card-tag">Mobile Applications</span>
+              <span class="card-tag">Custom Software Development</span>
+            </div>
             <div class="hero-actions">
-              <a href="https://wa.me/94707082300?text=Hi%20Curtiss%2C%20I%20need%20software%20for%20my%20business."
-                 target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-                <span>Chat on WhatsApp ↗</span>
-              </a>
-              <a href="#home-work" class="btn btn-outline btn-lg">View Our Work</a>
+              <a href="#home-work" class="btn btn-primary btn-lg">Explore Our Work →</a>
+              <a href="contact.html" class="btn btn-outline btn-lg">Let's Talk</a>
             </div>
           </div>
 
@@ -311,33 +323,76 @@
       </div>
     </section>
 
-    <!-- Engineering Stack & Process -->
+    <!-- Industries We Serve -->
+    <section class="section-pad bg-surface">
+      <div class="container">
+        <div style="margin-bottom:2.5rem;">
+          <p class="eyebrow">Industries We Serve</p>
+          <h2 class="heading-tight section-title">Tailored systems for real operations.</h2>
+        </div>
+        <div class="grid-4">
+          <div class="card"><h3 style="font-size:1.05rem;font-weight:800;margin:0;">Retail &amp; Supermarkets</h3><p style="margin-top:0.5rem;font-size:0.8125rem;color:var(--muted);">Fast barcode checkout, shift closings, and multi-counter stock control.</p></div>
+          <div class="card"><h3 style="font-size:1.05rem;font-weight:800;margin:0;">Wholesale &amp; Distribution</h3><p style="margin-top:0.5rem;font-size:0.8125rem;color:var(--muted);">Dealer credit limits, cheque tracking, fleet dispatch, and bulk pricing.</p></div>
+          <div class="card"><h3 style="font-size:1.05rem;font-weight:800;margin:0;">Stationery &amp; Bookshops</h3><p style="margin-top:0.5rem;font-size:0.8125rem;color:var(--muted);">High-SKU catalog search, supplier GRNs, and retail/wholesale billing.</p></div>
+          <div class="card"><h3 style="font-size:1.05rem;font-weight:800;margin:0;">Mother &amp; Baby Care</h3><p style="margin-top:0.5rem;font-size:0.8125rem;color:var(--muted);">Variant/size tracking synced directly between physical stores and e-commerce.</p></div>
+          <div class="card"><h3 style="font-size:1.05rem;font-weight:800;margin:0;">Education</h3><p style="margin-top:0.5rem;font-size:0.8125rem;color:var(--muted);">Timetables, attendance, exam marks, and role-based learning portals.</p></div>
+          <div class="card"><h3 style="font-size:1.05rem;font-weight:800;margin:0;">Agriculture &amp; Co-Operatives</h3><p style="margin-top:0.5rem;font-size:0.8125rem;color:var(--muted);">Member ledgers, input distribution, collection tracking, and audit reports.</p></div>
+          <div class="card"><h3 style="font-size:1.05rem;font-weight:800;margin:0;">Professional Services</h3><p style="margin-top:0.5rem;font-size:0.8125rem;color:var(--muted);">Digital booking passes, appointment scheduling, and VAT-ready invoicing.</p></div>
+          <div class="card"><h3 style="font-size:1.05rem;font-weight:800;margin:0;">Manufacturing</h3><p style="margin-top:0.5rem;font-size:0.8125rem;color:var(--muted);">Raw material inventory, batch tracking, and custom workflow automation.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Curtiss -->
+    <section class="section-pad">
+      <div class="container">
+        <div style="margin-bottom:2.5rem;">
+          <p class="eyebrow">Why Choose Curtiss</p>
+          <h2 class="heading-tight section-title">Built for reliability, not shortcuts.</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card"><h3 style="font-size:1.125rem;font-weight:800;margin:0;">1. Custom-Built Solutions</h3><p style="margin-top:0.5rem;font-size:0.875rem;color:var(--muted);">Software engineered around your exact pricing, approvals, and branch workflows instead of forcing rigid templates.</p></div>
+          <div class="card"><h3 style="font-size:1.125rem;font-weight:800;margin:0;">2. Local Business Expertise</h3><p style="margin-top:0.5rem;font-size:0.875rem;color:var(--muted);">Deep understanding of Sri Lankan VAT/SSCL rules, LKR billing, COD couriers, PayHere/WebXPay, and local operations.</p></div>
+          <div class="card"><h3 style="font-size:1.125rem;font-weight:800;margin:0;">3. Direct Technical Support</h3><p style="margin-top:0.5rem;font-size:0.875rem;color:var(--muted);">Speak directly with the engineers who built your system via WhatsApp or phone when you need fast assistance.</p></div>
+          <div class="card"><h3 style="font-size:1.125rem;font-weight:800;margin:0;">4. Complete Software Solutions</h3><p style="margin-top:0.5rem;font-size:0.875rem;color:var(--muted);">POS counters, backend ERPs, online stores, and Android apps working together under one unified architecture.</p></div>
+          <div class="card"><h3 style="font-size:1.125rem;font-weight:800;margin:0;">5. Scalable Architecture</h3><p style="margin-top:0.5rem;font-size:0.875rem;color:var(--muted);">Start with a single counter or storefront and expand seamlessly to multiple branches, warehouses, and user roles.</p></div>
+          <div class="card"><h3 style="font-size:1.125rem;font-weight:800;margin:0;">6. Long-Term Maintenance</h3><p style="margin-top:0.5rem;font-size:0.875rem;color:var(--muted);">Ongoing feature updates, database backups, and staff onboarding as your business grows.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Stack & 5-Step Process -->
     <section class="section-pad">
       <div class="container">
         <div style="margin-bottom:3rem;">
-          <p class="eyebrow">Process &amp; Engineering</p>
-          <h2 class="heading-tight section-title">Simple, direct delivery.</h2>
+          <p class="eyebrow">Development Process</p>
+          <h2 class="heading-tight section-title">From consultation to long-term support.</h2>
         </div>
-        <div class="grid-4" style="margin-bottom:3.5rem;">
+        <div class="process-grid-5" style="margin-bottom:3.5rem;">
           <div style="border-top:2px solid #000;padding-top:1.25rem;">
             <div class="eyebrow mono-num">01</div>
-            <h3 style="font-size:1.125rem;font-weight:800;margin:0;">Message &amp; Scope</h3>
-            <p style="margin-top:0.5rem;font-size:0.875rem;color:var(--muted);">Send us a quick WhatsApp message or email about your workflow, branches, and goals.</p>
+            <h3 style="font-size:1.05rem;font-weight:800;margin:0;">Consultation &amp; Requirements</h3>
+            <p style="margin-top:0.5rem;font-size:0.8125rem;color:var(--muted);">We map your workflows, branches, and goals into a clear technical scope.</p>
           </div>
           <div style="border-top:2px solid #000;padding-top:1.25rem;">
             <div class="eyebrow mono-num">02</div>
-            <h3 style="font-size:1.125rem;font-weight:800;margin:0;">Design &amp; Demo</h3>
-            <p style="margin-top:0.5rem;font-size:0.875rem;color:var(--muted);">We map out your exact screens and show a working preview before full rollout.</p>
+            <h3 style="font-size:1.05rem;font-weight:800;margin:0;">UI/UX Design &amp; Prototyping</h3>
+            <p style="margin-top:0.5rem;font-size:0.8125rem;color:var(--muted);">You review clean screen layouts and interactive previews before coding begins.</p>
           </div>
           <div style="border-top:2px solid #000;padding-top:1.25rem;">
             <div class="eyebrow mono-num">03</div>
-            <h3 style="font-size:1.125rem;font-weight:800;margin:0;">Build &amp; Deploy</h3>
-            <p style="margin-top:0.5rem;font-size:0.875rem;color:var(--muted);">We develop, configure hardware or hosting, import your existing stock/data, and launch.</p>
+            <h3 style="font-size:1.05rem;font-weight:800;margin:0;">Development &amp; Testing</h3>
+            <p style="margin-top:0.5rem;font-size:0.8125rem;color:var(--muted);">Iterative engineering, database modeling, and end-to-end QA testing.</p>
           </div>
           <div style="border-top:2px solid #000;padding-top:1.25rem;">
             <div class="eyebrow mono-num">04</div>
-            <h3 style="font-size:1.125rem;font-weight:800;margin:0;">Ongoing Support</h3>
-            <p style="margin-top:0.5rem;font-size:0.875rem;color:var(--muted);">Staff training and direct local support whenever your business grows or needs updates.</p>
+            <h3 style="font-size:1.05rem;font-weight:800;margin:0;">Deployment &amp; Training</h3>
+            <p style="margin-top:0.5rem;font-size:0.8125rem;color:var(--muted);">Data migration, hardware/cloud setup, and hands-on staff training.</p>
+          </div>
+          <div style="border-top:2px solid #000;padding-top:1.25rem;">
+            <div class="eyebrow mono-num">05</div>
+            <h3 style="font-size:1.05rem;font-weight:800;margin:0;">Maintenance &amp; Growth</h3>
+            <p style="margin-top:0.5rem;font-size:0.8125rem;color:var(--muted);">Direct support, security updates, and continuous improvements as you scale.</p>
           </div>
         </div>
 
@@ -398,14 +453,18 @@
       </div>
     </section>
 
-    <!-- Inquiry Form -->
+    <!-- Final CTA & Quick Inquiry -->
     <section class="section-pad-lg bg-surface" style="border-bottom:0;">
       <div class="container-narrow">
-        <p class="eyebrow">Start a Conversation</p>
-        <h2 class="heading-tight section-title">Need software for your business?</h2>
-        <p style="margin-top:1rem;color:var(--muted);">Send your requirements via WhatsApp for an instant reply, or email us for a formal proposal.</p>
+        <p class="eyebrow">Start a Project</p>
+        <h2 class="heading-tight section-title">Have an Idea? Let's Build Something Great.</h2>
+        <p style="margin-top:1rem;color:var(--muted);">Whether you need a complete business management system, an online store, or a custom software solution, our team is ready to help.</p>
+        <div style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
+          <a href="contact.html" class="btn btn-primary">Start Your Project →</a>
+          <a href="https://wa.me/94707082300" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Contact Us on WhatsApp ↗</a>
+        </div>
 
-        <form id="whatsappInquiryForm" style="margin-top:2rem;background:#fff;border:1px solid var(--line);padding:2rem;display:flex;flex-direction:column;gap:1.25rem;">
+        <form id="whatsappInquiryForm" style="margin-top:2.5rem;background:#fff;border:1px solid var(--line);padding:2rem;display:flex;flex-direction:column;gap:1.25rem;">
           <div class="grid-2">
             <div>
               <label for="inqBusiness" class="form-label">Business Name</label>
@@ -471,7 +530,7 @@
           <div class="eyebrow" style="margin-bottom:0.75rem;">Developers &amp; Products</div>
           <ul class="footer-list">
             <li><a href="developer.html?id=susara-senarathne">Susara Senarathne</a></li>
-            <li><a href="developer.html?id=santech">Santech</a></li>
+            <li><a href="developer.html?id=santech">Ishanga Mallawaarachchi</a></li>
             <li><a href="curtisstax.html" style="font-weight:700;color:#000;">CurtissTax Overview</a></li>
             <li><a href="https://taxinvoice.trycurtiss.com" target="_blank" rel="noopener noreferrer">taxinvoice.trycurtiss.com ↗</a></li>
           </ul>
@@ -481,6 +540,11 @@
           <div style="display:flex;flex-direction:column;gap:0.5rem;font-size:0.875rem;font-weight:700;">
             <a href="https://wa.me/94707082300" target="_blank" rel="noopener noreferrer" class="underline-link mono-num">070 708 2300</a>
             <a href="mailto:trycurtiss@gmail.com" class="underline-link">trycurtiss@gmail.com</a>
+          </div>
+          <div style="margin-top:1rem;display:flex;gap:0.75rem;font-size:0.75rem;color:var(--subtle);">
+            <a href="about.html" class="underline-link">About</a>
+            <a href="privacy.html" class="underline-link">Privacy Policy</a>
+            <a href="terms.html" class="underline-link">Terms</a>
           </div>
         </div>
       </div>

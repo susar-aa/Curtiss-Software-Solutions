@@ -43,6 +43,30 @@
     });
   }
 
+  // ---- Solutions Dropdown (Keyboard & Click) ----
+  document.querySelectorAll('.nav-dropdown').forEach(dd => {
+    const trigger = dd.querySelector('.nav-dropdown-trigger');
+    if (!trigger) return;
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = dd.classList.toggle('open');
+      trigger.setAttribute('aria-expanded', String(isOpen));
+    });
+    document.addEventListener('click', (e) => {
+      if (!dd.contains(e.target)) {
+        dd.classList.remove('open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && dd.classList.contains('open')) {
+        dd.classList.remove('open');
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.focus();
+      }
+    });
+  });
+
   // ---- Portfolio, Partners, Project Detail & Developer Profile (from CURTISS_DATA) ----
   const DATA = window.CURTISS_DATA || { DEVELOPERS: {}, PARTNERS: [], PROJECTS: [] };
   const PROJECTS = DATA.PROJECTS || [];
@@ -185,6 +209,14 @@
       .filter(p => p.filterGroup === 'pos')
       .sort((a, b) => a.title.localeCompare(b.title));
     posProjectsGrid.innerHTML = posProjects.map(buildProjectCardHtml).join('');
+  }
+
+  const erpProjectsGrid = document.getElementById('erpProjectsGrid');
+  if (erpProjectsGrid && PROJECTS.length) {
+    const erpProjects = PROJECTS
+      .filter(p => p.filterGroup === 'erp')
+      .sort((a, b) => a.title.localeCompare(b.title));
+    erpProjectsGrid.innerHTML = erpProjects.map(buildProjectCardHtml).join('');
   }
 
   // ---- Shared Draggable Infinite Marquee Helper ----
@@ -460,7 +492,7 @@
 
       ${businessSpotlightHtml}
 
-      <section class="section-pad bg-surface" style="border-bottom:0;">
+      <section class="section-pad bg-surface">
         <div class="container">
           <div class="card card-featured" style="padding:2.25rem;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
             <div style="display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;">
@@ -474,6 +506,16 @@
             <a href="developer.html?id=${encodeURIComponent(dev.id)}" class="btn btn-primary">
               Visit Developer Profile →
             </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad" style="border-bottom:0;">
+        <div class="container">
+          <p class="eyebrow">Related Solutions</p>
+          <h2 class="heading-tight section-title" style="margin-bottom:2rem;">More ${escapeHtml(p.categoryLabel)} projects.</h2>
+          <div class="grid-3">
+            ${PROJECTS.filter(item => item.slug !== p.slug && item.filterGroup === p.filterGroup).slice(0, 3).map(buildProjectCardHtml).join('')}
           </div>
         </div>
       </section>
@@ -515,6 +557,12 @@
               </div>
             </div>
             <div class="col-span-4 hero-aside">
+              ${dev.brandName ? `
+                <div class="eyebrow" style="margin-bottom:0.4rem;">Brand / Studio</div>
+                <div style="font-weight:800;font-size:1.05rem;margin-bottom:1.25rem;">
+                  ${dev.brandUrl ? `<a href="${escapeHtml(dev.brandUrl)}" target="_blank" rel="noopener noreferrer" class="underline-link">${escapeHtml(dev.brandName)} ↗</a>` : escapeHtml(dev.brandName)}
+                </div>
+              ` : ''}
               <div class="eyebrow" style="margin-bottom:0.4rem;">Location</div>
               <div style="font-weight:700;margin-bottom:1.25rem;">${escapeHtml(dev.location)}</div>
               ${dev.birthday ? `<div class="eyebrow" style="margin-bottom:0.4rem;">Birthday</div><div class="mono-num" style="font-weight:700;margin-bottom:1.25rem;">${escapeHtml(dev.birthday)}</div>` : ''}
@@ -555,6 +603,54 @@
       if (panel) panel.classList.toggle('open', !expanded);
     });
   });
+
+  // ---- Server-Backed Project Inquiry Form (contact.html) ----
+  const projectInquiryForm = document.getElementById('projectInquiryForm');
+  if (projectInquiryForm) {
+    const ciStatus = document.getElementById('ciStatus');
+    const ciSubmitBtn = document.getElementById('ciSubmitBtn');
+
+    projectInquiryForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (ciStatus) {
+        ciStatus.className = 'form-status';
+        ciStatus.textContent = '';
+      }
+      if (ciSubmitBtn) {
+        ciSubmitBtn.disabled = true;
+        ciSubmitBtn.textContent = 'Submitting...';
+      }
+
+      const payload = Object.fromEntries(new FormData(projectInquiryForm).entries());
+      try {
+        const res = await fetch('api/contact.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          if (ciStatus) {
+            ciStatus.className = 'form-status success';
+            ciStatus.innerHTML = `${escapeHtml(data.message)} ${data.whatsapp_url ? `<a href="${escapeHtml(data.whatsapp_url)}" target="_blank" rel="noopener noreferrer" class="underline-link" style="margin-left:0.5rem;">Also send on WhatsApp ↗</a>` : ''}`;
+          }
+          projectInquiryForm.reset();
+        } else {
+          throw new Error(data.message || 'Could not submit inquiry.');
+        }
+      } catch (err) {
+        if (ciStatus) {
+          ciStatus.className = 'form-status error';
+          ciStatus.textContent = err.message || 'Submission failed. Please WhatsApp 070 708 2300 directly.';
+        }
+      } finally {
+        if (ciSubmitBtn) {
+          ciSubmitBtn.disabled = false;
+          ciSubmitBtn.textContent = 'Submit Project Inquiry →';
+        }
+      }
+    });
+  }
 
   // ---- Inquiry Form (WhatsApp + Email) ----
   const inquiryForm = document.getElementById('whatsappInquiryForm');
