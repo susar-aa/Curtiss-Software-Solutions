@@ -1,8 +1,10 @@
 (function () {
-  const rawSlug = ((window.location.pathname || '').split('/').pop() || '').replace(/\.html$/, '');
-  const slug = rawSlug || 'index';
+  const cleanPath = (window.location.pathname || '').replace(/\/+$/, '');
+  const lastSeg = (cleanPath.split('/').pop() || '').replace(/\.html$/, '');
+  const knownPages = ['pos', 'erp', 'websites', 'custom-software', 'curtisstax', 'about', 'contact', 'partners', 'project', 'developer', 'privacy', 'terms', 'brand-kit'];
+  const slug = knownPages.includes(lastSeg) ? lastSeg : 'index';
   const isSolutionsPage = ['pos', 'erp', 'websites', 'custom-software', 'curtisstax'].includes(slug);
-  const isHome = slug === 'index' || slug === 'index.php';
+  const isHome = slug === 'index';
 
   function activeCls(cond) {
     return cond ? ' active' : '';
