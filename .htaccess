@@ -1,3 +1,4 @@
 RewriteEngine On
+ErrorDocument 404 /404.html
 RewriteRule ^projects/([a-zA-Z0-9-]+)/?$ project.html?slug=$1 [L,QSA]
 RewriteRule ^developers/([a-zA-Z0-9-]+)/?$ developer.html?id=$1 [L,QSA]

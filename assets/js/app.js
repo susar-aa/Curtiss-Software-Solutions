@@ -298,7 +298,7 @@
   if (partnersMarquee && partnersGrid && PARTNERS.length) {
     const doubled = [...PARTNERS, ...PARTNERS];
     partnersGrid.innerHTML = doubled.map(partner => {
-      const inner = `<img src="${escapeHtml(partner.logo)}" alt="${escapeHtml(partner.name)}" draggable="false" loading="lazy">`;
+      const inner = `<img src="${escapeHtml(partner.logo)}" alt="${escapeHtml(partner.name)}" draggable="false" decoding="async">`;
       return partner.projectSlug
         ? `<a href="project.html?slug=${encodeURIComponent(partner.projectSlug)}" class="partner-logo-card" title="${escapeHtml(partner.name)}" draggable="false">${inner}</a>`
         : `<a href="partners.html" class="partner-logo-card" title="${escapeHtml(partner.name)}" draggable="false">${inner}</a>`;
@@ -375,7 +375,39 @@
     const p = PROJECTS.find(item => item.slug === slug) || PROJECTS[0];
     const dev = DEVELOPERS[p.developerId] || DEVELOPERS['susara-senarathne'];
 
-    document.title = `${p.title} — Curtiss Software Solutions`;
+    document.title = `${p.title} — ${p.categoryLabel} | Curtiss.`;
+    const pageUrl = `https://trycurtiss.com/projects/${p.slug}`;
+    const descMeta = document.querySelector('meta[name="description"]');
+    if (descMeta) descMeta.setAttribute('content', p.shortDesc);
+    const canon = document.querySelector('link[rel="canonical"]');
+    if (canon) canon.setAttribute('href', pageUrl);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', `${p.title} — ${p.categoryLabel} | Curtiss.`);
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', p.shortDesc);
+
+    const ld = document.createElement('script');
+    ld.type = 'application/ld+json';
+    ld.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'CreativeWork',
+          name: p.title,
+          description: p.overview,
+          url: p.url || pageUrl,
+          creator: { '@type': 'Person', name: dev.name }
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://trycurtiss.com/' },
+            { '@type': 'ListItem', position: 2, name: p.title, item: pageUrl }
+          ]
+        }
+      ]
+    });
+    document.head.appendChild(ld);
 
     const waText = `Hi Curtiss, I'm interested in a solution similar to ${p.title}.`;
     const liveBtnHtml = p.url
@@ -545,6 +577,33 @@
       .sort((a, b) => a.title.localeCompare(b.title));
 
     document.title = `${dev.name} — Developer Profile | Curtiss.`;
+    const devUrl = `https://trycurtiss.com/developers/${dev.id}`;
+    const descMeta = document.querySelector('meta[name="description"]');
+    if (descMeta) descMeta.setAttribute('content', dev.bio);
+    const canon = document.querySelector('link[rel="canonical"]');
+    if (canon) canon.setAttribute('href', devUrl);
+
+    const devLd = document.createElement('script');
+    devLd.type = 'application/ld+json';
+    devLd.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Person',
+          name: dev.name,
+          jobTitle: dev.role,
+          url: devUrl
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://trycurtiss.com/' },
+            { '@type': 'ListItem', position: 2, name: dev.name, item: devUrl }
+          ]
+        }
+      ]
+    });
+    document.head.appendChild(devLd);
 
     developerProfileRoot.innerHTML = `
       <section class="hero-pad">
@@ -663,7 +722,7 @@
     });
   }
 
-  // ---- Inquiry Form (WhatsApp + Email) ----
+  // ---- Inquiry Form (WhatsApp) ----
   const inquiryForm = document.getElementById('whatsappInquiryForm');
   if (inquiryForm) {
     inquiryForm.addEventListener('submit', function (e) {
@@ -677,20 +736,6 @@
       const url = `https://wa.me/94707082300?text=${encodeURIComponent(msg)}`;
       window.open(url, '_blank', 'noopener,noreferrer');
     });
-
-    const emailBtn = document.getElementById('emailInquiryBtn');
-    if (emailBtn) {
-      emailBtn.addEventListener('click', function () {
-        const biz = document.getElementById('inqBusiness').value.trim();
-        const service = document.getElementById('inqService').value;
-        const details = document.getElementById('inqDetails').value.trim();
-        const subject = `Project Inquiry: ${service}${biz ? ' — ' + biz : ''}`;
-        let body = `Hi Curtiss Team,\n\nI'm interested in: ${service}.`;
-        if (biz) body += `\nBusiness Name: ${biz}`;
-        if (details) body += `\nRequirements:\n${details}`;
-        window.location.href = `mailto:trycurtiss@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      });
-    }
   }
 
   // ---- Live CurtissPOS Embed & Scroll-to-Fullscreen Showcase (pos.html) ----

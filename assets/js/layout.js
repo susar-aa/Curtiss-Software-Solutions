@@ -1,0 +1,131 @@
+(function () {
+  const path = (window.location.pathname || '').split('/').pop() || 'index.html';
+  const isSolutionsPage = ['pos.html', 'erp.html', 'websites.html', 'custom-software.html', 'curtisstax.html'].includes(path);
+  const isHome = path === '' || path === 'index.html' || path === 'index.php';
+
+  function activeCls(cond) {
+    return cond ? ' active' : '';
+  }
+
+  function ariaCurrent(cond) {
+    return cond ? ' aria-current="page"' : '';
+  }
+
+  const headerHtml = `
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-wordmark">Curtiss.</a>
+
+      <nav aria-label="Primary" class="desktop-nav">
+        <a href="index.html" class="nav-link${activeCls(isHome)}"${ariaCurrent(isHome)}>Home</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-link nav-dropdown-trigger${activeCls(isSolutionsPage)}" aria-expanded="false">
+            <span>Solutions</span><span aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="pos.html" class="nav-dropdown-item" role="menuitem"><span>POS Systems</span><span>→</span></a>
+            <a href="erp.html" class="nav-dropdown-item" role="menuitem"><span>ERP Solutions</span><span>→</span></a>
+            <a href="websites.html" class="nav-dropdown-item" role="menuitem"><span>Websites &amp; E-Commerce</span><span>→</span></a>
+            <a href="custom-software.html" class="nav-dropdown-item" role="menuitem"><span>Mobile Apps &amp; Custom</span><span>→</span></a>
+            <a href="curtisstax.html" class="nav-dropdown-item" role="menuitem"><span>CurtissTax</span><span class="badge-live"><span class="dot-live"></span>Live</span></a>
+          </div>
+        </div>
+        <a href="${isHome ? '#home-work' : 'index.html#home-work'}" class="nav-link">Our Work</a>
+        <a href="about.html" class="nav-link${activeCls(path === 'about.html')}"${ariaCurrent(path === 'about.html')}>About Us</a>
+        <a href="contact.html" class="nav-link${activeCls(path === 'contact.html')}"${ariaCurrent(path === 'contact.html')}>Contact</a>
+      </nav>
+
+      <a href="contact.html" class="btn btn-primary btn-sm header-cta">
+        <span>Let's Talk ↗</span>
+      </a>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg id="menuIconOpen" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="square" d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+        <svg id="menuIconClose" width="20" height="20" style="display:none;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="square" d="M6 6l12 12M6 18L18 6"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="mobile-drawer">
+      <div class="mobile-drawer-links">
+        <a href="index.html" class="mobile-drawer-link${activeCls(isHome)}">Home</a>
+        <a href="pos.html" class="mobile-drawer-link${activeCls(path === 'pos.html')}">POS Systems</a>
+        <a href="erp.html" class="mobile-drawer-link${activeCls(path === 'erp.html')}">ERP Solutions</a>
+        <a href="websites.html" class="mobile-drawer-link${activeCls(path === 'websites.html')}">Websites &amp; E-Commerce</a>
+        <a href="custom-software.html" class="mobile-drawer-link${activeCls(path === 'custom-software.html')}">Mobile Apps &amp; Custom</a>
+        <a href="curtisstax.html" class="mobile-drawer-link${activeCls(path === 'curtisstax.html')}">
+          <span>CurtissTax</span>
+          <span class="badge-live"><span class="dot-live"></span>Live</span>
+        </a>
+        <a href="about.html" class="mobile-drawer-link${activeCls(path === 'about.html')}">About Us</a>
+        <a href="contact.html" class="mobile-drawer-link${activeCls(path === 'contact.html')}">Contact</a>
+        <a href="https://wa.me/94707082300?text=Hi%20Curtiss%2C%20I%27d%20like%20to%20discuss%20a%20software%20solution%20for%20my%20business."
+           target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="margin-top:0.75rem;">
+          WhatsApp 070 708 2300 ↗
+        </a>
+      </div>
+    </div>
+  `;
+
+  const footerHtml = `
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-wordmark">Curtiss.</div>
+          <p style="font-size:0.875rem;color:var(--subtle);margin-top:0.5rem;">Software built for your business.</p>
+          <p style="font-size:0.75rem;color:var(--subtle);margin-top:0.75rem;">Kurunegala, Sri Lanka</p>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:0.75rem;">Solutions</div>
+          <ul class="footer-list">
+            <li><a href="pos.html">POS Systems</a></li>
+            <li><a href="erp.html">ERP Solutions</a></li>
+            <li><a href="websites.html">Websites &amp; E-Commerce</a></li>
+            <li><a href="custom-software.html">Mobile Apps &amp; Custom</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:0.75rem;">Company &amp; Developers</div>
+          <ul class="footer-list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="partners.html">Brand Partners</a></li>
+            <li><a href="developer.html?id=susara-senarathne">Susara Senarathne</a></li>
+            <li><a href="developer.html?id=santech">Ishanga Mallawaarachchi</a></li>
+            <li><a href="curtisstax.html" style="font-weight:700;color:#000;">CurtissTax</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:0.75rem;">Contact</div>
+          <div style="display:flex;flex-direction:column;gap:0.5rem;font-size:0.875rem;font-weight:700;">
+            <a href="https://wa.me/94707082300" target="_blank" rel="noopener noreferrer" class="underline-link mono-num">070 708 2300</a>
+            <a href="mailto:trycurtiss@gmail.com" class="underline-link">trycurtiss@gmail.com</a>
+          </div>
+          <div style="margin-top:0.85rem;display:flex;gap:0.75rem;font-size:0.8125rem;font-weight:700;">
+            <a href="https://www.facebook.com/trycurtiss" target="_blank" rel="noopener noreferrer" class="underline-link">Facebook ↗</a>
+            <a href="https://www.instagram.com/trycurtiss" target="_blank" rel="noopener noreferrer" class="underline-link">Instagram ↗</a>
+          </div>
+          <div style="margin-top:0.85rem;display:flex;gap:0.75rem;font-size:0.75rem;color:var(--subtle);">
+            <a href="privacy.html" class="underline-link">Privacy Policy</a>
+            <a href="terms.html" class="underline-link">Terms</a>
+          </div>
+        </div>
+      </div>
+      <div style="padding-top:1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.5rem;font-size:0.75rem;color:var(--subtle);">
+        <div>© 2026 Curtiss Software Solutions. All rights reserved.</div>
+        <div>Software built for your business.</div>
+      </div>
+    </div>
+  `;
+
+  const headerEl = document.querySelector('header.site-header');
+  if (headerEl) {
+    headerEl.innerHTML = headerHtml;
+  }
+
+  const footerEl = document.querySelector('footer.site-footer');
+  if (footerEl) {
+    footerEl.innerHTML = footerHtml;
+  }
+})();

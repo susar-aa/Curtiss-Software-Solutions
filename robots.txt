@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /demo-pos/
 
 Sitemap: https://trycurtiss.com/sitemap.xml
