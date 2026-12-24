@@ -160,7 +160,7 @@
       : '';
 
     return `
-      <a href="project.html?slug=${encodeURIComponent(p.slug)}" class="${cardCls}">
+      <a href="project?slug=${encodeURIComponent(p.slug)}" class="${cardCls}">
         <div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;min-height:36px;">
             <span class="${tagCls}">${escapeHtml(p.categoryLabel)}</span>
@@ -300,8 +300,8 @@
     partnersGrid.innerHTML = doubled.map(partner => {
       const inner = `<img src="${escapeHtml(partner.logo)}" alt="${escapeHtml(partner.name)}" draggable="false" decoding="async">`;
       return partner.projectSlug
-        ? `<a href="project.html?slug=${encodeURIComponent(partner.projectSlug)}" class="partner-logo-card" title="${escapeHtml(partner.name)}" draggable="false">${inner}</a>`
-        : `<a href="partners.html" class="partner-logo-card" title="${escapeHtml(partner.name)}" draggable="false">${inner}</a>`;
+        ? `<a href="project?slug=${encodeURIComponent(partner.projectSlug)}" class="partner-logo-card" title="${escapeHtml(partner.name)}" draggable="false">${inner}</a>`
+        : `<a href="partners" class="partner-logo-card" title="${escapeHtml(partner.name)}" draggable="false">${inner}</a>`;
     }).join('');
     initInfiniteMarquee(partnersMarquee, partnersGrid, 0.65);
   }
@@ -342,7 +342,7 @@
   if (partnersPageGrid && PARTNERS.length) {
     partnersPageGrid.innerHTML = PARTNERS.map(partner => {
       const footerLink = partner.projectSlug
-        ? `<a href="project.html?slug=${encodeURIComponent(partner.projectSlug)}">View Project Details →</a>`
+        ? `<a href="project?slug=${encodeURIComponent(partner.projectSlug)}">View Project Details →</a>`
         : `<a href="https://wa.me/94707082300?text=${encodeURIComponent('Hi Curtiss, I saw ' + partner.name + ' on your partners page and want a similar solution.')}" target="_blank" rel="noopener noreferrer">Discuss Similar Build ↗</a>`;
 
       return `
@@ -493,7 +493,7 @@
     projectDetailRoot.innerHTML = `
       <section class="hero-pad">
         <div class="container">
-          <a href="index.html#home-work" class="breadcrumb">← Back to Portfolio</a>
+          <a href="./#home-work" class="breadcrumb">← Back to Portfolio</a>
           <div class="grid-12" style="align-items:start;">
             <div class="col-span-7">
               ${logoHeaderHtml}
@@ -546,7 +546,7 @@
                 <p style="margin:0.35rem 0 0;font-size:0.875rem;color:var(--muted);max-width:36rem;">${escapeHtml(dev.role)} · ${escapeHtml(dev.location)}</p>
               </div>
             </div>
-            <a href="developer.html?id=${encodeURIComponent(dev.id)}" class="btn btn-primary">
+            <a href="developer?id=${encodeURIComponent(dev.id)}" class="btn btn-primary">
               Visit Developer Profile →
             </a>
           </div>
@@ -608,7 +608,7 @@
     developerProfileRoot.innerHTML = `
       <section class="hero-pad">
         <div class="container">
-          <a href="index.html#home-work" class="breadcrumb">← Back to Portfolio</a>
+          <a href="./#home-work" class="breadcrumb">← Back to Portfolio</a>
           <div class="grid-12" style="align-items:start;">
             <div class="col-span-8">
               <div style="display:flex;align-items:center;gap:1.25rem;margin-bottom:1.5rem;flex-wrap:wrap;">
