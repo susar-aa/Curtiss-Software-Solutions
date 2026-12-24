@@ -418,6 +418,33 @@
         about: 'Gempire curates rare, unheated Ceylon sapphires and rubies accompanied by GIA, GRS, and CGL certification, offering collectors a trusted digital vault and gemology journal.',
         services: ['Unheated Ceylon Sapphires', 'Certified Rubies', 'GIA / GRS / CGL Reports', 'Private Collector Inquiries']
       }
+    },
+    {
+      slug: 'anura-world-trading',
+      title: 'Anura World Trading',
+      developerId: 'santech',
+      filterGroup: 'web',
+      categoryLabel: 'Corporate / Export Website',
+      metric: 'Live · anuraworldtrading.lk',
+      url: 'https://anuraworldtrading.lk',
+      allowIframe: true,
+      logo: null,
+      shortDesc: 'Corporate export website for Anura World Trading (Pvt) Ltd (Maho, Sri Lanka), showcasing Ceylon agricultural commodities to global markets.',
+      overview: 'Corporate export website engineered for Anura World Trading (Pvt) Ltd in Maho, Sri Lanka, connecting Ceylon agricultural commodities to international B2B buyers with a filterable catalog, food-safety certifications, and direct export desk inquiry tools.',
+      highlights: [
+        'Filterable commodity catalog (Pulses & Grains, Spices, Fruits, Vegetables, Industrial)',
+        'HACCP, ISO 22000 & Organic certification showcase',
+        'Global reach metrics (500+ farmers, 50+ countries)',
+        'Multi-step B2B trade inquiry form, Trade Assistant chat & WhatsApp export desk'
+      ],
+      miniPreview: '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #d4d4d4;padding-bottom:0.25rem;margin-bottom:0.25rem;font-weight:700;"><span>anuraworldtrading.lk</span><span>HACCP · ISO 22000</span></div><div style="display:flex;justify-content:space-between;color:#525252;"><span>500+ Farmers · 50+ Countries</span><span>B2B Export Desk</span></div>',
+      businessProfile: {
+        name: 'Anura World Trading (Pvt) Ltd',
+        industry: 'Agricultural Commodities & Global Export',
+        location: 'Maho, Sri Lanka',
+        about: 'Anura World Trading (Pvt) Ltd exports certified Ceylon agricultural commodities—including pulses, grains, spices, fruits, and vegetables—sourced from 500+ local farmers to buyers across 50+ countries.',
+        services: ['Pulses & Grains Export', 'Ceylon Spices', 'Fresh Fruits & Vegetables', 'HACCP / ISO 22000 Certified']
+      }
     }
   ];
 

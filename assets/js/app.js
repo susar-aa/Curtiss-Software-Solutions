@@ -43,25 +43,36 @@
     });
   }
 
-  // ---- Solutions Dropdown (Keyboard & Click) ----
+  // ---- Solutions Dropdown (Hover Grace Delay, Keyboard & Click) ----
   document.querySelectorAll('.nav-dropdown').forEach(dd => {
     const trigger = dd.querySelector('.nav-dropdown-trigger');
     if (!trigger) return;
+    let closeTimer = null;
+
+    function setOpen(open) {
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      dd.classList.toggle('open', open);
+      trigger.setAttribute('aria-expanded', String(open));
+    }
+
+    dd.addEventListener('mouseenter', () => setOpen(true));
+    dd.addEventListener('mouseleave', () => {
+      closeTimer = setTimeout(() => setOpen(false), 260);
+    });
+
     trigger.addEventListener('click', (e) => {
       e.stopPropagation();
-      const isOpen = dd.classList.toggle('open');
-      trigger.setAttribute('aria-expanded', String(isOpen));
+      setOpen(!dd.classList.contains('open'));
     });
     document.addEventListener('click', (e) => {
-      if (!dd.contains(e.target)) {
-        dd.classList.remove('open');
-        trigger.setAttribute('aria-expanded', 'false');
-      }
+      if (!dd.contains(e.target)) setOpen(false);
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && dd.classList.contains('open')) {
-        dd.classList.remove('open');
-        trigger.setAttribute('aria-expanded', 'false');
+        setOpen(false);
         trigger.focus();
       }
     });
