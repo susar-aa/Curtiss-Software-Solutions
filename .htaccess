@@ -1,3 +1,4 @@
+Options -MultiViews
 RewriteEngine On
 ErrorDocument 404 /404.html
 
@@ -11,7 +12,6 @@ RewriteRule ^projects/([a-zA-Z0-9-]+)/?$ project.html?slug=$1 [L,QSA]
 RewriteRule ^developers/([a-zA-Z0-9-]+)/?$ developer.html?id=$1 [L,QSA]
 
 # Serve .html files for extensionless URLs
-RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_FILENAME}.html -f
-RewriteRule ^(.+?)/?$ $1.html [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([^\.]+)/?$ $1.html [NC,L]
