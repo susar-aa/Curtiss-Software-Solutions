@@ -105,7 +105,8 @@
             <a href="https://wa.me/94707082300" target="_blank" rel="noopener noreferrer" class="underline-link mono-num">070 708 2300</a>
             <a href="mailto:trycurtiss@gmail.com" class="underline-link">trycurtiss@gmail.com</a>
           </div>
-          <div style="margin-top:0.85rem;display:flex;gap:0.75rem;font-size:0.8125rem;font-weight:700;">
+          <div style="margin-top:0.85rem;display:flex;flex-wrap:wrap;gap:0.75rem;font-size:0.8125rem;font-weight:700;">
+            <a href="https://share.google/MMUkx0UYosJhYsLCp" target="_blank" rel="noopener noreferrer" class="underline-link">Google Profile ↗</a>
             <a href="https://www.facebook.com/trycurtiss" target="_blank" rel="noopener noreferrer" class="underline-link">Facebook ↗</a>
             <a href="https://www.instagram.com/trycurtiss" target="_blank" rel="noopener noreferrer" class="underline-link">Instagram ↗</a>
           </div>

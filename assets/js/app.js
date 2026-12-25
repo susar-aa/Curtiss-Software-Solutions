@@ -744,7 +744,7 @@
   function loadRealPosIframe() {
     if (!realPosFrame) return;
     if (!realPosFrame.getAttribute('src')) {
-      realPosFrame.setAttribute('src', '../CurtissPOS%20Demo/POS/pos.php');
+      realPosFrame.setAttribute('src', '/demo-pos/pos.php');
     }
     if (realPosPlaceholder) realPosPlaceholder.style.display = 'none';
     realPosFrame.style.display = 'block';
@@ -899,6 +899,8 @@
 
   // ---- Inline POS, Admin & Website Live Experiences (pos.html & project.html) ----
   const webProjectTrackEl = document.getElementById('webProjectScrollTrack');
+  const isLocalSubfolder = window.location.pathname.includes('/Curtiss%20Software%20Solutions/') || window.location.pathname.includes('/Curtiss Software Solutions/');
+  const demoBase = isLocalSubfolder ? 'demo-pos/' : '/demo-pos/';
   const showcaseConfigs = [
     {
       trackId: 'posScrollTrack',
@@ -908,7 +910,7 @@
       gisId: 'gisButtonContainer',
       noticeId: 'gisNotice',
       frameId: 'stagePosFrame',
-      src: 'demo-pos/pos.php',
+      src: demoBase + 'pos.php',
       requireAuth: true
     },
     {
@@ -919,7 +921,7 @@
       gisId: 'adminGisButtonContainer',
       noticeId: null,
       frameId: 'stageAdminFrame',
-      src: 'demo-pos/dashboard.php',
+      src: demoBase + 'dashboard.php',
       requireAuth: true
     }
   ];

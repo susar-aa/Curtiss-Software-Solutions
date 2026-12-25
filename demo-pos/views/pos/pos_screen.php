@@ -11300,12 +11300,7 @@
             }
         });
 
-        // Auto open Customer Selection modal on POS Terminal launch
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                openCustomerModal();
-            }, 300);
-        });
+        // Customer & Sales Rep selection remain available on click (F4 / F3) without auto-opening on launch
     </script>
 </body>
 </html>
