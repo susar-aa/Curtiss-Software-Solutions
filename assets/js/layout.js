@@ -1,8 +1,12 @@
 (function () {
   const cleanPath = (window.location.pathname || '').replace(/\/+$/, '');
-  const lastSeg = (cleanPath.split('/').pop() || '').replace(/\.html$/, '');
+  const parts = cleanPath.split('/').filter(Boolean);
+  const lastSeg = (parts[parts.length - 1] || '').replace(/\.html$/, '');
+  const parentSeg = parts.length >= 2 ? parts[parts.length - 2] : '';
   const knownPages = ['pos', 'erp', 'websites', 'custom-software', 'curtisstax', 'about', 'contact', 'partners', 'project', 'developer', 'privacy', 'terms', 'brand-kit'];
-  const slug = knownPages.includes(lastSeg) ? lastSeg : 'index';
+  let slug = knownPages.includes(lastSeg) ? lastSeg : 'index';
+  if (parentSeg === 'projects') slug = 'project';
+  if (parentSeg === 'developers') slug = 'developer';
   const isSolutionsPage = ['pos', 'erp', 'websites', 'custom-software', 'curtisstax'].includes(slug);
   const isHome = slug === 'index';
 
@@ -94,8 +98,8 @@
           <ul class="footer-list">
             <li><a href="about">About Us</a></li>
             <li><a href="partners">Brand Partners</a></li>
-            <li><a href="developer?id=susara-senarathne">Susara Senarathne</a></li>
-            <li><a href="developer?id=santech">Ishanga Mallawaarachchi</a></li>
+            <li><a href="developers/susara-senarathne">Susara Senarathne</a></li>
+            <li><a href="developers/santech">Ishanga Mallawaarachchi</a></li>
             <li><a href="curtisstax" style="font-weight:700;color:#000;">CurtissTax</a></li>
           </ul>
         </div>
