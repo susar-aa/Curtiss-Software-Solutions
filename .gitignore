@@ -1,3 +1,5 @@
 client_secret_*.json
 demo-pos/logs/*.log
 demo-pos/storage/sessions/*
+storage/*.jsonl
+storage/ratelimit/

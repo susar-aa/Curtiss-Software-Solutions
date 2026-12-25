@@ -5,6 +5,10 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 Options -MultiViews
 ErrorDocument 404 /404.html
 
+# Block direct access to storage, logs, and data files
+RewriteRule ^storage(/|$) - [F,L]
+RewriteRule \.(jsonl|log)$ - [F,L]
+
 # Redirect .html URLs to clean extensionless URLs (excluding Google verification file)
 RewriteCond %{THE_REQUEST} \s/+([^\s?]+?)\.html[\s?] [NC]
 RewriteCond %{REQUEST_URI} !google3bc90aa123515fcf\.html [NC]

@@ -19,16 +19,20 @@ if (!empty(trim((string)($data['website_url'] ?? '')))) {
     exit();
 }
 
-$fullName = trim((string)($data['full_name'] ?? ''));
-$business = trim((string)($data['business'] ?? ''));
-$email = trim((string)($data['email'] ?? ''));
-$phone = trim((string)($data['phone'] ?? ''));
-$projectType = trim((string)($data['project_type'] ?? ''));
-$industry = trim((string)($data['industry'] ?? ''));
-$branches = trim((string)($data['branches'] ?? ''));
-$budget = trim((string)($data['budget'] ?? ''));
-$details = trim((string)($data['details'] ?? ''));
-$preferred = trim((string)($data['preferred_contact'] ?? 'WhatsApp'));
+$limitStr = static function (string $val, int $max): string {
+    return function_exists('mb_substr') ? mb_substr($val, 0, $max, 'UTF-8') : substr($val, 0, $max);
+};
+
+$fullName = $limitStr(trim((string)($data['full_name'] ?? '')), 120);
+$business = $limitStr(trim((string)($data['business'] ?? '')), 160);
+$email = $limitStr(trim((string)($data['email'] ?? '')), 160);
+$phone = $limitStr(trim((string)($data['phone'] ?? '')), 40);
+$projectType = $limitStr(trim((string)($data['project_type'] ?? '')), 80);
+$industry = $limitStr(trim((string)($data['industry'] ?? '')), 80);
+$branches = $limitStr(trim((string)($data['branches'] ?? '')), 60);
+$budget = $limitStr(trim((string)($data['budget'] ?? '')), 60);
+$details = $limitStr(trim((string)($data['details'] ?? '')), 2000);
+$preferred = $limitStr(trim((string)($data['preferred_contact'] ?? 'WhatsApp')), 40);
 
 $errors = [];
 if ($fullName === '' && $business === '') {
@@ -50,6 +54,38 @@ if (!empty($errors)) {
     exit();
 }
 
+$storageDir = __DIR__ . '/../storage';
+if (!is_dir($storageDir)) {
+    @mkdir($storageDir, 0750, true);
+}
+
+// Simple per-IP rate limiting (max 5 submissions per 10 minutes)
+$clientIp = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+$rateDir = $storageDir . '/ratelimit';
+if (!is_dir($rateDir)) {
+    @mkdir($rateDir, 0750, true);
+}
+$rateFile = $rateDir . '/' . hash('sha256', $clientIp) . '.json';
+$now = time();
+$window = 600;
+$maxRequests = 5;
+$timestamps = [];
+if (is_file($rateFile)) {
+    $decoded = json_decode((string)@file_get_contents($rateFile), true);
+    if (is_array($decoded)) {
+        $timestamps = array_values(array_filter($decoded, static function ($ts) use ($now, $window) {
+            return is_int($ts) && ($now - $ts) < $window;
+        }));
+    }
+}
+if (count($timestamps) >= $maxRequests) {
+    http_response_code(429);
+    echo json_encode(['success' => false, 'message' => 'Too many requests. Please wait a few minutes or message us on WhatsApp.']);
+    exit();
+}
+$timestamps[] = $now;
+@file_put_contents($rateFile, json_encode($timestamps), LOCK_EX);
+
 $record = [
     'timestamp' => date('c'),
     'full_name' => $fullName,
@@ -62,13 +98,9 @@ $record = [
     'budget' => $budget,
     'preferred_contact' => $preferred,
     'details' => $details,
-    'ip' => $_SERVER['REMOTE_ADDR'] ?? ''
+    'ip' => $clientIp
 ];
 
-$storageDir = __DIR__ . '/../storage';
-if (!is_dir($storageDir)) {
-    @mkdir($storageDir, 0775, true);
-}
 @file_put_contents(
     $storageDir . '/inquiries.jsonl',
     json_encode($record, JSON_UNESCAPED_UNICODE) . PHP_EOL,

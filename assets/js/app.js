@@ -100,7 +100,7 @@
     const viewportHtml = p.allowIframe && p.url
       ? `<iframe src="${escapeHtml(p.url)}" title="${escapeHtml(p.title)} Homepage Preview" class="web-preview-iframe" loading="lazy" tabindex="-1"></iframe>`
       : p.url
-      ? `<img src="assets/previews/${escapeHtml(p.slug)}.png" alt="${escapeHtml(p.title)} Homepage Preview" class="web-preview-img" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      ? `<img src="assets/previews/${escapeHtml(p.slug)}.webp" alt="${escapeHtml(p.title)} Homepage Preview" class="web-preview-img" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
          <div style="display:none;padding:1.25rem;height:100%;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#f5f5f5 0%,#e5e5e5 100%);color:#171717;">
            <div style="display:flex;justify-content:space-between;align-items:center;">
              <span style="font-size:0.7rem;font-weight:800;text-transform:uppercase;">${escapeHtml(domainLabel)}</span>
@@ -160,7 +160,7 @@
       : '';
 
     return `
-      <a href="project?slug=${encodeURIComponent(p.slug)}" class="${cardCls}">
+      <a href="projects/${encodeURIComponent(p.slug)}" class="${cardCls}">
         <div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;min-height:36px;">
             <span class="${tagCls}">${escapeHtml(p.categoryLabel)}</span>
@@ -300,7 +300,7 @@
     partnersGrid.innerHTML = doubled.map(partner => {
       const inner = `<img src="${escapeHtml(partner.logo)}" alt="${escapeHtml(partner.name)}" draggable="false" decoding="async">`;
       return partner.projectSlug
-        ? `<a href="project?slug=${encodeURIComponent(partner.projectSlug)}" class="partner-logo-card" title="${escapeHtml(partner.name)}" draggable="false">${inner}</a>`
+        ? `<a href="projects/${encodeURIComponent(partner.projectSlug)}" class="partner-logo-card" title="${escapeHtml(partner.name)}" draggable="false">${inner}</a>`
         : `<a href="partners" class="partner-logo-card" title="${escapeHtml(partner.name)}" draggable="false">${inner}</a>`;
     }).join('');
     initInfiniteMarquee(partnersMarquee, partnersGrid, 0.65);
@@ -342,7 +342,7 @@
   if (partnersPageGrid && PARTNERS.length) {
     partnersPageGrid.innerHTML = PARTNERS.map(partner => {
       const footerLink = partner.projectSlug
-        ? `<a href="project?slug=${encodeURIComponent(partner.projectSlug)}">View Project Details →</a>`
+        ? `<a href="projects/${encodeURIComponent(partner.projectSlug)}">View Project Details →</a>`
         : `<a href="https://wa.me/94707082300?text=${encodeURIComponent('Hi Curtiss, I saw ' + partner.name + ' on your partners page and want a similar solution.')}" target="_blank" rel="noopener noreferrer">Discuss Similar Build ↗</a>`;
 
       return `
@@ -425,7 +425,7 @@
               ${p.allowIframe && p.url
                 ? `<iframe id="webProjectFrame" title="${escapeHtml(p.title)} Live Website" class="pos-stage-frame" style="display:block;"></iframe>`
                 : p.url
-                ? `<img src="assets/previews/${escapeHtml(p.slug)}.png" alt="${escapeHtml(p.title)} Live Preview" class="web-preview-img" style="width:100%;height:100%;object-fit:cover;object-position:top center;">`
+                ? `<img src="assets/previews/${escapeHtml(p.slug)}.webp" alt="${escapeHtml(p.title)} Live Preview" class="web-preview-img" style="width:100%;height:100%;object-fit:cover;object-position:top center;">`
                 : `<div style="padding:3rem;height:100%;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#fff7ed 0%,#ffe4e6 100%);color:#171717;">
                      <div style="display:flex;justify-content:space-between;align-items:center;">
                        <strong style="font-size:1.5rem;">Kandy Kids E-Commerce</strong>
@@ -546,7 +546,7 @@
                 <p style="margin:0.35rem 0 0;font-size:0.875rem;color:var(--muted);max-width:36rem;">${escapeHtml(dev.role)} · ${escapeHtml(dev.location)}</p>
               </div>
             </div>
-            <a href="developer?id=${encodeURIComponent(dev.id)}" class="btn btn-primary">
+            <a href="developers/${encodeURIComponent(dev.id)}" class="btn btn-primary">
               Visit Developer Profile →
             </a>
           </div>
@@ -781,8 +781,21 @@
     return JSON.parse(json);
   }
 
+  let gisScriptLoading = false;
+  function ensureGisScriptLoaded() {
+    if (window.google && window.google.accounts && window.google.accounts.id) return;
+    if (gisScriptLoading || document.querySelector('script[src*="accounts.google.com/gsi/client"]')) return;
+    gisScriptLoading = true;
+    const s = document.createElement('script');
+    s.src = 'https://accounts.google.com/gsi/client';
+    s.async = true;
+    s.defer = true;
+    document.head.appendChild(s);
+  }
+
   function renderGisButtonInto(containerEl, noticeEl) {
     if (!containerEl) return;
+    ensureGisScriptLoaded();
     if (window.google && window.google.accounts && window.google.accounts.id) {
       if (!gisInitialized) {
         gisInitialized = true;
@@ -915,7 +928,7 @@
       noticeId: 'gisNotice',
       frameId: 'stagePosFrame',
       src: demoBase + 'pos.php',
-      requireAuth: true
+      requireAuth: false
     },
     {
       trackId: 'adminScrollTrack',
@@ -926,7 +939,7 @@
       noticeId: null,
       frameId: 'stageAdminFrame',
       src: demoBase + 'dashboard.php',
-      requireAuth: true
+      requireAuth: false
     }
   ];
 
