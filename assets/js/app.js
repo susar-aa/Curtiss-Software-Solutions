@@ -563,6 +563,8 @@
         </div>
       </section>
     `;
+    scaleWebPreviewIframes(projectDetailRoot);
+    window.addEventListener('resize', () => scaleWebPreviewIframes(projectDetailRoot), { passive: true });
   }
 
   // ---- Developer Profile Page (developer.html) ----
@@ -662,6 +664,8 @@
         </div>
       </section>
     `;
+    scaleWebPreviewIframes(developerProfileRoot);
+    window.addEventListener('resize', () => scaleWebPreviewIframes(developerProfileRoot), { passive: true });
   }
 
   // ---- FAQ Accordion ----

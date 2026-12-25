@@ -1,5 +1,8 @@
-Options -MultiViews
 RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+Options -MultiViews
 ErrorDocument 404 /404.html
 
 # Redirect .html URLs to clean extensionless URLs (excluding Google verification file)
